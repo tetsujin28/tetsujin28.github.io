@@ -1,6 +1,6 @@
 <nav class="toc" data-l="es" aria-label="Índice"><p>Índice</p><ol><li><a href="#es-1">Presentación</a></li><li><a href="#es-2">Instalación</a></li><li><a href="#es-3">Elegir el material</a></li><li><a href="#es-4">Iniciar el control</a></li><li><a href="#es-5">Leer el resultado</a></li><li><a href="#es-6">Exportar el informe</a></li><li><a href="#es-7">Los estados en detalle</a></li><li><a href="#es-8">Formatos reconocidos</a></li><li><a href="#es-9">Buenas prácticas</a></li><li><a href="#es-10">Preguntas frecuentes</a></li><li><a href="#es-11">Aviso y licencia</a></li></ol></nav>
 <!--ARTICLE-->
-<article data-l="es" lang="es"><header class="ph"><img src="/assets/companion-icon.png" alt="" width="64" height="64"><div><h1>Bandua MHL Companion, manual de uso</h1><p>Versión 0.1.0 · Windows y macOS</p></div></header><p class="hint">Haz clic en una imagen para ampliarla.</p><h2 id="es-1">1. Presentación</h2>
+<article data-l="es" lang="es"><header class="ph"><img src="/assets/companion-icon.png" alt="" width="64" height="64"><div><h1>Bandua MHL Companion, manual de uso</h1><p>Versión 0.2.0 · Windows y macOS</p></div></header><p class="hint">Haz clic en una imagen para ampliarla.</p><h2 id="es-1">1. Presentación</h2>
 <p>Acabas de recibir material, en un disco o por descarga. ¿Se ha dañado algo por el camino? Bandua MHL Companion vuelve a leer cada archivo, lo compara con el archivo MHL que lo acompaña y te dice, clip por clip, qué está intacto y qué no.</p>
 <p>Un <strong>MHL</strong> es la lista de los archivos de una copia, con su tamaño y su huella (hash), escrita por el programa que volcó las tarjetas en el rodaje. Si un archivo cambia, aunque sea un solo byte, su huella cambia: eso es lo que comprueba la app.</p>
 <p>La app está pensada para quien <strong>recibe</strong> el material: montador, ayudante de montaje, laboratorio, postproducción, producción, director. Es la compañera de <a href="https://github.com/tetsujin28/bandua">Bandua</a>, la app de volcado del mismo autor, pero también lee los MHL escritos por Silverstack, ShotPut Pro, Hedge y otros.</p>
@@ -39,6 +39,13 @@
 <h3>Ventana de bienvenida</h3>
 <p>En el primer arranque, la app presenta lo que hace, los formatos reconocidos y un aviso (1). Léelo y haz clic en <strong>Entendido</strong> (2). Lo encontrarás en <strong>Acerca de</strong> (el botón <em>i</em>, arriba a la derecha). Los botones <strong>FR / EN / ES</strong> cambian el idioma en cualquier momento.</p>
 <figure class="shot w860"><img src="/companion/guide/img/00_welcome_es.webp" alt="Ventana de bienvenida" loading="lazy"></figure>
+
+<h3>Versión y ajustes</h3>
+<p>Al iniciar, Bandua MHL Companion pregunta una vez a GitHub si existe una versión más reciente (las versiones beta cuentan). Si es así, el número de versión de arriba a la derecha pasa a <strong>vX.Y.Z disponible</strong>: un clic abre la página de descarga. Nada se instala solo; descargas la nueva versión cuando lo decidas, mejor entre dos trabajos. Sin conexión, no se muestra nada y la aplicación funciona con normalidad.</p>
+<figure class="shot w520"><img src="/companion/guide/img/09_update_es.webp" alt="Hay una nueva versión disponible" loading="lazy"></figure>
+
+<p>La rueda dentada abre los <strong>Ajustes</strong>. La casilla <strong>Buscar nuevas versiones</strong> (1) está marcada por defecto; desmárcala para que la aplicación no contacte nunca con GitHub. No se envía ningún otro dato durante esta comprobación.</p>
+<figure class="shot w620"><img src="/companion/guide/img/10_settings_es.webp" alt="Los ajustes" loading="lazy"></figure>
 
 <h2 id="es-3">3. Elegir el material</h2>
 <figure class="shot w860"><img src="/companion/guide/img/01_start_es.webp" alt="Pantalla de inicio" loading="lazy"></figure>
@@ -172,10 +179,8 @@ No, nunca. Solo lee. El único archivo que escribe es el informe, cuando lo expo
 Cada archivo se vuelve a leer entero, desde el disco. El tiempo depende de la velocidad del disco y de la cantidad de material.</p>
 <p><strong>Un archivo está DAÑADO, pero el vídeo se reproduce bien. ¿Es grave?</strong>
 Sí, hay que avisar. El archivo ya no es el que se rodó: el error puede estar en una imagen que aún no has visto, o en los metadatos.</p>
-<p><strong>¿Existe una versión de línea de comandos?</strong>
-Sí, para scripts: <code>bandua-mhl-check &lt;carpeta|archivo.mhl&gt; [--lang fr|en|es] [--report informe.txt]</code>. Código de salida: <code>0</code> todo está intacto, <code>1</code> se han encontrado problemas, <code>2</code> no hay ningún MHL.</p>
 <p><strong>¿La app envía datos por Internet?</strong>
-No. Todo ocurre en tu ordenador.</p>
+No. El control y el informe se hacen enteramente en tu ordenador. La única conexión es la búsqueda de nuevas versiones al iniciar, una petición a GitHub que no envía nada más; puedes desactivarla en los Ajustes.</p>
 <h2 id="es-11">11. Aviso y licencia</h2>
 <p>Esta herramienta ayuda a controlar medios. No sustituye tus propias comprobaciones ni tus procedimientos de copia de seguridad. Se ofrece «tal cual», sin ninguna garantía. El autor no se hace responsable de ninguna pérdida, corrupción o eliminación de datos, ni de ningún daño directo o indirecto derivado de su uso.</p>
 <p><strong>Un control solo es válido si el MHL viene de quien hizo la copia original.</strong></p>
