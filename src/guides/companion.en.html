@@ -179,8 +179,6 @@ No, never. It only reads. The only file it writes is the report, when you export
 Every file is read back in full, from the drive. The time depends on the drive speed and the amount of footage.</p>
 <p><strong>A file is CORRUPT but the video plays fine. Does it matter?</strong>
 Yes, report it. The file is no longer the one that was shot: the error may be on a frame you have not seen yet, or in the metadata.</p>
-<p><strong>Is there a command-line version?</strong>
-Yes, for scripts: <code>bandua-mhl-check &lt;folder|file.mhl&gt; [--lang fr|en|es] [--report report.txt]</code>. Exit code: <code>0</code> everything is intact, <code>1</code> problems found, <code>2</code> no MHL found.</p>
 <p><strong>Does the app send data over the Internet?</strong>
 No. The check and the report happen entirely on your computer. The only connection is the check for new versions at startup, a request to GitHub that sends nothing else; you can turn it off in the Settings.</p>
 <h2 id="en-11">11. Disclaimer and license</h2>
