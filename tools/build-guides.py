@@ -10,8 +10,9 @@ Chaque mode d'emploi s'écrit dans le dépôt de son app (docs/GUIDE.md, GUIDE.f
 qui reste la seule source. Pour chaque app, le script :
   - tire de chaque langue un fichier src/guides/<app>.<langue>.html (sommaire + article) ;
   - convertit les captures du guide (docs/guide/*.png) en WebP dans public/<app>/guide/img/ ;
-  - convertit les captures de la page d'accueil (docs/screenshots/<nom>_<langue>.png) en
-    public/assets/<app>-<nom>-<langue>.webp, seulement pour les noms utilisés par Home.astro ;
+  - convertit les captures de la page d'accueil (docs/screenshots/<nom>_<langue>.png ou .webp,
+    ou docs/<nom>-<langue>.webp comme dans Ataecina) en public/assets/<app>-<nom>-<langue>.webp,
+    seulement pour les noms utilisés par Home.astro ;
   - lit la version dans src-tauri/tauri.conf.json de l'app et l'écrit dans src/lib/versions.json
     (sous-titres des guides et badges de la page d'accueil).
 Faire d'abord un git pull dans chaque dépôt d'app : le script lit les copies locales.
@@ -91,13 +92,16 @@ def save_version(v):
 
 def convert_shots(seen):
     d = SRC / "docs" / "screenshots"
-    if not d.is_dir():
-        print("  pas de docs/screenshots : captures de l'accueil inchangées")
+    # docs/screenshots/<nom>_<langue>.png|webp, ou docs/<nom>-<langue>.webp (rangement d'Ataecina)
+    found = [(p, r"(.+)_(en|fr|es)") for p in [*d.glob("*.png"), *d.glob("*.webp")]] if d.is_dir() else []
+    found += [(p, r"(.+)-(en|fr|es)") for p in (SRC / "docs").glob("*.webp")]
+    if not found:
+        print("  aucune capture d'accueil dans le dépôt : captures de l'accueil inchangées")
         return
     used = (SITE / "src" / "components" / "Home.astro").read_text(encoding="utf-8")
     n = 0
-    for p in sorted([*d.glob("*.png"), *d.glob("*.webp")]):
-        m = re.fullmatch(r"(.+)_(en|fr|es)", p.stem)
+    for p, pattern in sorted(found):
+        m = re.fullmatch(pattern, p.stem)
         if not m or f'data-shot="{KEY}-{m.group(1)}"' not in used:
             continue
         dest = ASSETS / f"{KEY}-{m.group(1)}-{m.group(2)}.webp"
