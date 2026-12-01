@@ -7,28 +7,34 @@
     python tools/build-guides.py all --all-images    # reconvertit aussi les images déjà faites
 
 Chaque mode d'emploi s'écrit dans le dépôt de son app (docs/GUIDE.md, GUIDE.fr.md, GUIDE.es.md),
-qui reste la seule source. Le script en tire, pour chaque langue, un fichier src/guides/<app>.<langue>.html
-(sommaire + article) et convertit les captures en WebP dans public/<app>/guide/img/.
+qui reste la seule source. Pour chaque app, le script :
+  - tire de chaque langue un fichier src/guides/<app>.<langue>.html (sommaire + article) ;
+  - convertit les captures du guide (docs/guide/*.png) en WebP dans public/<app>/guide/img/ ;
+  - convertit les captures de la page d'accueil (docs/screenshots/<nom>_<langue>.png) en
+    public/assets/<app>-<nom>-<langue>.webp, seulement pour les noms utilisés par Home.astro ;
+  - lit la version dans src-tauri/tauri.conf.json de l'app et l'écrit dans src/lib/versions.json
+    (sous-titres des guides et badges de la page d'accueil).
+Faire d'abord un git pull dans chaque dépôt d'app : le script lit les copies locales.
 Les couleurs, descriptions et titres de page se règlent dans src/lib/apps.ts.
 Ensuite : npm run dev pour vérifier, puis git commit et npm run deploy.
 """
-import html, pathlib, re, sys
+import hashlib, html, json, pathlib, re, sys
 import markdown
 from PIL import Image
 
 SITE = pathlib.Path(__file__).resolve().parents[1]
 APPS = {
     "bandua": dict(name="Bandua", repo="bandua", icon="bandua-icon.png",
-                   sub={"en": "Version 0.3.0 (beta) · Windows and macOS", "fr": "Version 0.3.0 (bêta) · Windows et macOS", "es": "Versión 0.3.0 (beta) · Windows y macOS"},
+                   sub={"en": "Version {v} (beta) · Windows and macOS", "fr": "Version {v} (bêta) · Windows et macOS", "es": "Versión {v} (beta) · Windows y macOS"},
                    title={"en": "Bandua user guide", "fr": "Bandua, mode d'emploi", "es": "Bandua, manual de uso"}),
     "companion": dict(name="Bandua MHL Companion", repo="bandua-mhl-companion", icon="companion-icon.png",
-                   sub={"en": "Version 0.2.0 · Windows and macOS", "fr": "Version 0.2.0 · Windows et macOS", "es": "Versión 0.2.0 · Windows y macOS"},
+                   sub={"en": "Version {v} · Windows and macOS", "fr": "Version {v} · Windows et macOS", "es": "Versión {v} · Windows y macOS"},
                    title={"en": "Bandua MHL Companion user guide", "fr": "Bandua MHL Companion, mode d'emploi", "es": "Bandua MHL Companion, manual de uso"}),
     "lugus": dict(name="Lugus Transfer", repo="lugus-transfer", icon="lugus-icon.png",
-                   sub={"en": "Version 0.3.0 (beta) · Windows and macOS", "fr": "Version 0.3.0 (bêta) · Windows et macOS", "es": "Versión 0.3.0 (beta) · Windows y macOS"},
+                   sub={"en": "Version {v} (beta) · Windows and macOS", "fr": "Version {v} (bêta) · Windows et macOS", "es": "Versión {v} (beta) · Windows y macOS"},
                    title={"en": "Lugus Transfer user guide", "fr": "Lugus Transfer, mode d'emploi", "es": "Lugus Transfer, manual de uso"}),
     "ataecina": dict(name="Ataecina", repo="ataecina", icon="ataecina-icon.png",
-                   sub={"en": "Beta 0.11.5 · Windows", "fr": "Version bêta 0.11.5 · Windows", "es": "Beta 0.11.5 · Windows"},
+                   sub={"en": "Beta {v} · Windows", "fr": "Version bêta {v} · Windows", "es": "Beta {v} · Windows"},
                    title={"en": "Ataecina user guide", "fr": "Ataecina, mode d'emploi", "es": "Ataecina, manual de uso"}),
 }
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -51,13 +57,65 @@ UI = {
                dl=f"Descargar {N}", md="Esta guía en GitHub", close="Cerrar", zoom="Haz clic en una imagen para ampliarla."),
 }
 GH = f"https://github.com/tetsujin28/{APP['repo']}/blob/main/docs/"
+ASSETS = SITE / "public" / "assets"
+VERSIONS = SITE / "src" / "lib" / "versions.json"
+# empreinte de la capture source de chaque image convertie : une image n'est refaite que si sa source a changé
+SOURCES = SITE / "tools" / "image-sources.json"
 
-def convert_images():
+def needs(dest, src, seen):
+    h = hashlib.sha1(src.read_bytes()).hexdigest()
+    key = dest.relative_to(SITE).as_posix()
+    seen[key] = h
+    return ALL_IMAGES or not dest.exists() or SEEN_BEFORE.get(key) != h
+
+SEEN_BEFORE = json.loads(SOURCES.read_text(encoding="utf-8")) if SOURCES.exists() else {}
+
+def save_sources(seen):
+    data = json.loads(SOURCES.read_text(encoding="utf-8")) if SOURCES.exists() else {}
+    data.update(seen)
+    SOURCES.write_text(json.dumps(dict(sorted(data.items())), indent=1) + "\n", encoding="utf-8")
+
+def app_version():
+    conf = SRC / "src-tauri" / "tauri.conf.json"
+    try:
+        return json.loads(conf.read_text(encoding="utf-8"))["version"]
+    except (OSError, ValueError, KeyError) as e:
+        sys.exit(f"Version introuvable dans {conf} : {e}")
+
+def save_version(v):
+    data = json.loads(VERSIONS.read_text(encoding="utf-8")) if VERSIONS.exists() else {}
+    old = data.get(KEY)
+    data[KEY] = v
+    VERSIONS.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"  version : {v}" + (f" (avant : {old})" if old and old != v else ""))
+
+def convert_shots(seen):
+    d = SRC / "docs" / "screenshots"
+    if not d.is_dir():
+        print("  pas de docs/screenshots : captures de l'accueil inchangées")
+        return
+    used = (SITE / "src" / "components" / "Home.astro").read_text(encoding="utf-8")
+    n = 0
+    for p in sorted([*d.glob("*.png"), *d.glob("*.webp")]):
+        m = re.fullmatch(r"(.+)_(en|fr|es)", p.stem)
+        if not m or f'data-shot="{KEY}-{m.group(1)}"' not in used:
+            continue
+        dest = ASSETS / f"{KEY}-{m.group(1)}-{m.group(2)}.webp"
+        if needs(dest, p, seen):
+            im = Image.open(p).convert("RGB")
+            maxw = 800 if im.height > im.width else 1600   # le rapport (portrait) reste plus petit
+            if im.width > maxw:
+                im = im.resize((maxw, round(im.height * maxw / im.width)), Image.LANCZOS)
+            im.save(dest, "WEBP", quality=88, method=6)
+            n += 1
+    print(f"  captures de l'accueil converties : {n}")
+
+def convert_images(seen):
     IMG.mkdir(parents=True, exist_ok=True)
     n = 0
     for p in sorted((SRC / "docs" / "guide").glob("*.png")):
         dest = IMG / (p.stem + ".webp")
-        if ALL_IMAGES or not dest.exists() or dest.stat().st_mtime < p.stat().st_mtime:
+        if needs(dest, p, seen):
             Image.open(p).convert("RGB").save(dest, "WEBP", quality=88, method=6)
             n += 1
     print(f"  images converties : {n}")
@@ -93,11 +151,16 @@ def num(t):
     return re.sub(r"^\d+\. ", "", t)
 
 def build():
-    convert_images()
+    v = app_version()
+    save_version(v)
+    seen = {}
+    convert_images(seen)
+    convert_shots(seen)
+    save_sources(seen)
     OUT.mkdir(parents=True, exist_ok=True)
     for lang in LANGS:
         b, toc = body(lang)
-        u = UI[lang]
+        u = dict(UI[lang], sub=UI[lang]["sub"].format(v=v))
         nav = (f'<nav class="toc" data-l="{lang}" aria-label="{u["toc"]}"><p>{u["toc"]}</p><ol>'
                + "".join(f'<li><a href="#{i}">{html.escape(num(t))}</a></li>' for i, t in toc) + "</ol></nav>")
         art = (f'<article data-l="{lang}" lang="{lang}"><header class="ph"><img src="/assets/{APP["icon"]}" alt="" width="64" height="64">'
