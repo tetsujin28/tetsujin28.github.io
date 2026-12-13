@@ -1,6 +1,6 @@
 <nav class="toc" data-l="es" aria-label="Índice"><p>Índice</p><ol><li><a href="#es-1">Presentación</a></li><li><a href="#es-2">Instalación</a></li><li><a href="#es-3">La interfaz de un vistazo</a></li><li><a href="#es-4">Enviar material, paso a paso</a></li><li><a href="#es-5">Recibir material, paso a paso</a></li><li><a href="#es-6">Modo Noctiluca: recibir de noche</a></li><li><a href="#es-7">Lo que hace Lugus Transfer para proteger tu material</a></li><li><a href="#es-8">Interrupciones y errores</a></li><li><a href="#es-9">Buenas prácticas</a></li><li><a href="#es-10">Preguntas frecuentes</a></li><li><a href="#es-11">Aviso y licencia</a></li></ol></nav>
 <!--ARTICLE-->
-<article data-l="es" lang="es"><header class="ph"><img src="/assets/lugus-icon.png" alt="" width="64" height="64"><div><h1>Lugus Transfer, manual de uso</h1><p>Versión 0.3.0 (beta) · Windows y macOS</p></div></header><p class="hint">Haz clic en una imagen para ampliarla.</p><h2 id="es-1">1. Presentación</h2>
+<article data-l="es" lang="es"><header class="ph"><img src="/assets/lugus-icon.png" alt="" width="64" height="64"><div><h1>Lugus Transfer, manual de uso</h1><p>Versión 0.4.0 (beta) · Windows y macOS</p></div></header><p class="hint">Haz clic en una imagen para ampliarla.</p><h2 id="es-1">1. Presentación</h2>
 <p>Lugus Transfer envía tu material directamente de un ordenador a otro. El remitente crea un enlace y un código, el destinatario los introduce, y los archivos pasan directamente de una máquina a la otra, cifrados de extremo a extremo. Sin servidor en medio, sin almacenamiento en la nube y sin cuenta.</p>
 <p>La regla es la misma que en el rodaje: <strong>una transferencia solo termina cuando los archivos se han comprobado a la llegada.</strong> Lugus Transfer relee cada archivo recibido en el disco del destinatario, lo compara con el origen y solo entonces lo declara «verificado». Se escribe un archivo MHL en la carpeta recibida, y el remitente recibe un acuse de recibo.</p>
 <p>Lugus Transfer es gratuito, de código abierto (licencia MIT) y no pide ni cuenta ni licencia.</p>
@@ -60,7 +60,7 @@
 <p>Durante una transferencia, la parte derecha muestra:
 - una fila de <strong>pasos numerados</strong>, con el paso actual resaltado;
 - una <strong>frase de estado</strong>, en palabras sencillas, que dice lo que ocurre y lo que hay que hacer;
-- el <strong>avance</strong>: porcentaje, una barra azul para los datos transferidos, una barra verde para los datos ya verificados en el disco del destinatario, velocidad, tiempo restante, tiempo transcurrido y camino de red (<em>red local</em>, <em>directa</em> o <em>relé</em>);
+- el <strong>avance</strong>: porcentaje, una barra azul para los datos transferidos, una barra verde para los datos ya verificados en el disco del destinatario, velocidad (la velocidad media una vez terminada la transferencia), tiempo restante (verificación incluida) con la hora de fin prevista, tiempo transcurrido y camino de red (<em>red local</em>, <em>directa</em> o <em>relé</em>, en naranja);
 - el <strong>registro</strong> y, al recibir, la lista de <strong>archivos verificados</strong>.</p>
 <p>Arriba, la etiqueta junto al nombre de la aplicación resume el estado: <em>Listo</em>, <em>Preparando</em>, <em>Publicando</em>, <em>En espera</em>, <em>Enviando</em>, <em>Buscando</em>, <em>Elección</em>, <em>Recibiendo</em>, <em>Noctiluca</em>, <em>Verificado</em>, <em>Error</em>, <em>Detenido</em>.</p>
 <p>La línea <strong>El equipo permanece despierto durante la transferencia</strong> recuerda que Lugus Transfer impide que el ordenador entre en reposo solo mientras trabaja.</p>
@@ -68,7 +68,13 @@
 <p>Al iniciar, Lugus Transfer pregunta una vez a GitHub si existe una versión más reciente (las versiones beta cuentan). Si es así, el número de versión de arriba a la derecha pasa a <strong>vX.Y.Z disponible</strong>, en azul: un clic abre la página de descarga. Nada se instala solo; descargas la nueva versión cuando lo decidas, mejor entre dos transferencias. Sin conexión, no se muestra nada y la aplicación funciona con normalidad.</p>
 <figure class="shot w520"><img src="/lugus/guide/img/15_update_es.webp" alt="Hay una nueva versión disponible" loading="lazy"></figure>
 
-<p>La rueda dentada abre los <strong>Ajustes</strong>. La casilla <strong>Buscar nuevas versiones</strong> (1) está marcada por defecto; desmárcala para que la aplicación no contacte nunca con GitHub. No se envía ningún otro dato durante esta comprobación.</p>
+<p>La rueda dentada abre los <strong>Ajustes</strong>:</p>
+<ol>
+<li><strong>Avisarme al terminar una transferencia</strong>: aparece una notificación del sistema cuando la recepción o la entrega termina, o si hay un error. En Windows, aparece con la aplicación instalada, no siempre con la versión portable.</li>
+<li><strong>Con sonido</strong>: el sonido de notificación del sistema.</li>
+<li><strong>Límite de velocidad de este equipo</strong>: ninguno, o de 10 a 500 Mbit/s, para no saturar la red de un rodaje o de una oficina. Se aplica enseguida, incluso durante una transferencia, al enviar y al recibir; si los dos ordenadores tienen límite, cuenta el más bajo. Durante una transferencia, aparece bajo la velocidad.</li>
+<li><strong>Buscar nuevas versiones</strong>: marcada por defecto; desmárcala para que la aplicación no contacte nunca con GitHub. No se envía ningún otro dato durante esta comprobación.</li>
+</ol>
 <figure class="shot w620"><img src="/lugus/guide/img/16_settings_es.webp" alt="Los ajustes" loading="lazy"></figure>
 
 <h2 id="es-4">4. Enviar material, paso a paso</h2>
@@ -121,7 +127,7 @@
 <ol>
 <li><strong>El porcentaje y la barra azul</strong>: lo que ha recibido el destinatario.</li>
 <li><strong>La barra verde</strong>: lo que ya se ha releído y verificado en el disco del destinatario. Cada archivo se verifica en cuanto está completo, así que la barra verde sigue a la azul.</li>
-<li><strong>Velocidad, tiempo restante, tiempo transcurrido y camino de red.</strong></li>
+<li><strong>Velocidad, tiempo restante, tiempo transcurrido y camino de red.</strong> El tiempo restante incluye la verificación en el equipo del destinatario y da la hora de fin prevista. Al final, la casilla <em>Velocidad</em> muestra la velocidad media.</li>
 <li><strong>El registro</strong>: conexión, código, archivos elegidos por el destinatario.</li>
 <li><strong>Detener</strong>: termina la transferencia y cierra el enlace. No se pierde nada de lo ya recibido al otro lado (ver la sección 8).</li>
 </ol>
@@ -143,6 +149,8 @@
 <li>El aviso <strong>✓ ENTREGADO Y VERIFICADO</strong> da el número de archivos y el tamaño, releídos y verificados en el disco del destinatario.</li>
 </ol>
 <p>El destinatario ha enviado un acuse de recibo autenticado: solo puede venir de la persona que introdujo el código correcto. Puedes cerrar Lugus Transfer. El enlace ya se ha usado: para enviar a otra persona, crea un nuevo enlace.</p>
+<p>Una notificación del sistema te avisa (consulta los Ajustes). El aviso ofrece también <strong>Copiar el resumen</strong> y <strong>Guardar el resumen…</strong>: un texto con el contenido, las horas, el volumen, la velocidad media, el camino de red y la huella del acuse, para el informe de producción.</p>
+<p><strong>Entrega incompleta.</strong> Si uno o varios archivos no se han podido entregar (modificados en tu equipo desde que se creó el enlace, o distintos de un archivo con el mismo nombre en el equipo del destinatario), los demás llegan igualmente. El aviso se pone naranja, <strong>ENTREGA INCOMPLETA</strong>, y enumera los archivos con error y el motivo. Para enviarlos, corrige la causa y crea un nuevo enlace.</p>
 <h2 id="es-5">5. Recibir material, paso a paso</h2>
 <h3>Paso 1: enlace, código y destino</h3>
 <p>Haz clic en <strong>Recibir</strong>, arriba a la izquierda.</p>
@@ -165,6 +173,7 @@
 <li><strong>Los filtros rápidos</strong>: <strong>Todo</strong>, <strong>Nada</strong>, <strong>Originales</strong>, <strong>Proxies</strong>, <strong>Anexos</strong>. Aquí se han desmarcado los originales para recibir primero los proxies.</li>
 <li><strong>El árbol</strong>, con una casilla para cada archivo y cada carpeta.</li>
 <li><strong>Recibir la selección</strong> inicia la transferencia.</li>
+<li><strong>El espacio libre</strong> en el destino, bajo la selección. Si la selección no cabe, un mensaje rojo indica lo que hace falta y lo que queda, y <strong>Recibir la selección</strong> aparece en gris: desmarca archivos, o detén y elige otro destino. Lo que ya está en el destino no cuenta.</li>
 </ol>
 <p>Lo que dejes de lado ahora podrás recibirlo más tarde con el mismo enlace y el mismo código: los archivos ya recibidos y verificados se saltan.</p>
 <h3>Paso 3: la transferencia</h3>
@@ -196,10 +205,20 @@
 
 <ol>
 <li>El aviso <strong>✓ RECIBIDO Y VERIFICADO</strong>: número de archivos, tamaño, duración y camino de red.</li>
-<li><strong>Abrir la carpeta</strong> abre la carpeta recibida, <strong>Mostrar el MHL</strong> muestra el archivo MHL.</li>
+<li><strong>Abrir la carpeta</strong> abre la carpeta recibida, <strong>Mostrar el MHL</strong> muestra el archivo MHL. <strong>Copiar el resumen</strong> y <strong>Guardar el resumen…</strong> dan un texto para el informe de producción: contenido, horas, volumen, velocidad media, camino de red, carpeta y MHL. No se escribe nada en la carpeta de los brutos sin que lo pidas.</li>
 <li><strong>La lista de archivos verificados.</strong></li>
 </ol>
 <p>El MHL se llama <code>&lt;nombre&gt;_lugus_&lt;fecha&gt;.mhl</code>, por ejemplo <code>D04_lugus_2026-11-15_143212.mhl</code>. Nunca sobrescribe un MHL que ya esté en la carpeta, como el que escribe Bandua en el rodaje.</p>
+<p>Una notificación del sistema también te avisa del final (consulta los Ajustes).</p>
+<h3>Recepción incompleta</h3>
+<p>Si algunos archivos no se han podido recibir, los demás llegan igualmente, verificados:</p>
+<figure class="shot w860"><img src="/lugus/guide/img/17_received_partial_es.webp" alt="Recepción incompleta" loading="lazy"></figure>
+
+<ol>
+<li>El aviso naranja <strong>RECEPCIÓN INCOMPLETA</strong> da el número de archivos verificados y enumera los archivos con error, con el motivo: modificado o ilegible en el equipo del remitente, otro archivo con el mismo nombre ya en el destino (Lugus Transfer nunca sobrescribe nada), o una relectura que no coincide con el origen.</li>
+<li>El <strong>registro</strong> señala cada archivo con error, en rojo, en cuanto falla.</li>
+</ol>
+<p>El MHL solo contiene los archivos verificados. Para recibir los demás, corrige la causa, pide un nuevo enlace al remitente y elige el mismo destino.</p>
 <h2 id="es-6">6. Modo Noctiluca: recibir de noche</h2>
 <p>Las transferencias grandes se hacen mejor de noche, cuando la conexión está libre y nadie necesita el ordenador. El modo Noctiluca programa la recepción y se ocupa del final solo.</p>
 <figure class="shot w860"><img src="/lugus/guide/img/14_noctiluca_es.webp" alt="Modo Noctiluca" loading="lazy"></figure>
@@ -219,18 +238,19 @@
 <li><strong>El código nunca viaja.</strong> Los dos ordenadores se demuestran mutuamente que conocen el código (SPAKE2) sin enviarlo nunca. Quien intercepte el enlace no aprende nada, y solo tiene 3 intentos.</li>
 <li><strong>Cada bloque se comprueba.</strong> Los archivos viajan en bloques de 4 MB. El remitente calcula el hash de cada bloque al leerlo de su disco; el destinatario lo comprueba antes de escribir el bloque.</li>
 <li><strong>Escritura segura.</strong> Cada archivo se escribe primero con un nombre temporal (<code>.lugus-part</code>), con un diario (<code>.lugus-journal</code>) que anota cada bloque escrito. Un archivo solo recibe su nombre real <strong>cuando está verificado</strong>. Un archivo con su nombre definitivo es, por tanto, un archivo comprobado.</li>
-<li><strong>Verificación en el disco, no en memoria.</strong> Al final de cada archivo, el destinatario lo relee del disco evitando la caché del sistema, y compara cada bloque, y después el archivo entero, con el hash del origen (BLAKE3). Ante la menor diferencia, el archivo se rechaza y su avance se borra, para que se reciba de nuevo desde el principio.</li>
+<li><strong>Verificación en el disco, no en memoria.</strong> Al final de cada archivo, el destinatario lo relee del disco evitando la caché del sistema, y compara cada bloque, y después el archivo entero, con el hash del origen (BLAKE3). Ante la menor diferencia, el archivo se rechaza y su avance se borra, para que se reciba de nuevo desde el principio. Los demás archivos siguen: un archivo con error no detiene la entrega.</li>
 <li><strong>Fechas originales conservadas.</strong> Los archivos recibidos toman la fecha de modificación del origen.</li>
 <li><strong>Acuse de recibo autenticado.</strong> Al final, el destinatario envía al remitente un acuse que solo él puede producir. Es lo que pone la pantalla del remitente en <em>Entregado y verificado</em>.</li>
+<li><strong>Espacio comprobado antes de empezar.</strong> Lugus Transfer compara el tamaño de la selección con el espacio libre del destino, con un margen, y no empieza si no cabe.</li>
 </ol>
 <h2 id="es-8">8. Interrupciones y errores</h2>
 <h3>Reanudar tras una interrupción</h3>
 <p>Corte de red, ventana cerrada, ordenador en reposo, <strong>Detener</strong> pulsado por error: la transferencia puede reanudarse justo donde se detuvo.</p>
 <ul>
 <li><strong>En el lado del remitente</strong>, nada que hacer: Lugus Transfer sigue esperando, el enlace sigue siendo válido (24 horas). Si el remitente cerró Lugus Transfer o pulsó <strong>Detener</strong>, crea un nuevo enlace para los mismos archivos y lo envía.</li>
-<li><strong>En el lado del destinatario</strong>, vuelve a lanzar la recepción con el enlace y el código (los mismos o los nuevos) y <strong>el mismo destino</strong>. Cada archivo se reanuda tras su último bloque escrito y comprobado; los archivos ya completos se releen y se verifican otra vez, y después se saltan.</li>
+<li><strong>En el lado del destinatario</strong>, vuelve a lanzar la recepción con el enlace y el código (los mismos, o los nuevos), y <strong>el mismo destino</strong>. Cada archivo se reanuda tras su último bloque escrito y comprobado. Los archivos ya completos y verificados no se releen mientras Lugus Transfer siga abierto; tras un reinicio, se releen una vez antes de saltarlos.</li>
 </ul>
-<p>Las dos pantallas muestran el mismo avance desde que los ordenadores vuelven a conectarse. Justo después de una reanudación, la barra verde puede empezar más abajo que la azul: los archivos ya presentes se releen una vez más antes de contar como verificados.</p>
+<p>Las dos pantallas muestran el mismo avance desde que los ordenadores vuelven a conectarse. Si el destinatario ha pulsado <strong>Detener</strong> o ha cerrado Lugus Transfer, la reanudación empieza enseguida. Tras un corte de red, un reposo o un bloqueo, el remitente tarda unos diez segundos en notar que la conexión anterior se ha perdido; después, la reanudación empieza sola.</p>
 <h3>Cuando algo va mal</h3>
 <div class="tw"><table>
 <thead>
@@ -274,17 +294,27 @@
 <tr>
 <td>«Ya existe en el destino otro archivo con el mismo nombre»</td>
 <td>Un archivo con el mismo nombre, pero distinto, ya está en la carpeta de destino.</td>
-<td>Elige otro destino o mueve el archivo antiguo. Lugus Transfer nunca sobrescribe nada.</td>
+<td>Los demás archivos siguen; este aparece con error en el balance. Elige otro destino, o mueve el archivo antiguo, y pide un nuevo enlace. Lugus Transfer nunca sobrescribe nada.</td>
 </tr>
 <tr>
 <td>«El archivo releído del disco no coincide con el origen»</td>
 <td>Lo que se escribió en el disco no es lo que se envió: un problema de disco, de cable o de conexión en el equipo del destinatario.</td>
-<td>Vuelve a lanzar la recepción: el archivo se recibe de nuevo desde el principio. Si se repite, revisa el disco de destino.</td>
+<td>Los demás archivos siguen; este aparece con error. Pide un nuevo enlace: se recibirá de nuevo desde el principio. Si vuelve a ocurrir, comprueba el disco de destino.</td>
 </tr>
 <tr>
 <td>«Un archivo ha cambiado en el equipo del remitente desde que se creó el enlace»</td>
 <td>El archivo de origen se ha modificado, o todavía se estaba escribiendo cuando se creó el enlace.</td>
-<td>El remitente espera a que termine la copia o la exportación y crea un nuevo enlace.</td>
+<td>Los demás archivos siguen. El remitente espera a que termine la copia o la exportación y crea un nuevo enlace para este archivo.</td>
+</tr>
+<tr>
+<td>«No hay espacio suficiente en el destino: hacen falta X, quedan Y»</td>
+<td>Los archivos elegidos no caben en el disco de destino.</td>
+<td>Libera espacio o elige otro destino, y vuelve a lanzar la recepción con el mismo enlace y el mismo código.</td>
+</tr>
+<tr>
+<td>«Versión incompatible: el remitente usa otra versión de Lugus Transfer»</td>
+<td>Los dos ordenadores no tienen versiones compatibles (por ejemplo 0.3 y 0.4).</td>
+<td>Instala la versión más reciente en los dos.</td>
 </tr>
 </tbody>
 </table></div>
@@ -299,7 +329,11 @@
 </ul>
 <h2 id="es-10">10. Preguntas frecuentes</h2>
 <p><strong>¿Qué velocidad tiene?</strong>
-La que permita la más lenta de las dos conexiones, a menudo la subida del remitente. En una misma red local, la transferencia va a la velocidad de la red local. La casilla <em>Ruta</em> indica si la conexión es <em>red local</em>, <em>directa</em> o <em>relé</em>; un relé es más lento.</p>
+La que permita la más lenta de las dos conexiones, a menudo la subida del remitente. En una misma red local, la transferencia va a la velocidad de la red local, y sigue siendo rápida entre dos ciudades o dos países. La casilla <em>Camino</em> indica si la conexión es <em>red local</em>, <em>directa</em> o <em>relé</em>. Un relé es más lento: la casilla se pone naranja (1) y, a los 10 segundos, un recuadro lo explica (2). Lugus Transfer sigue intentando una conexión directa; un cortafuegos de empresa o de hotel puede impedirlo.</p>
+<figure class="shot w860"><img src="/lugus/guide/img/18_relay_es.webp" alt="Conexión a través de un relé" loading="lazy"></figure>
+
+<p><strong>¿Puedo limitar la velocidad?</strong>
+Sí, en los Ajustes: sin límite, o de 10 a 500 Mbit/s. El límite se aplica enseguida, incluso durante una transferencia.</p>
 <p><strong>¿Hay un límite de tamaño?</strong>
 No. Lugus Transfer está hecho para archivos muy grandes y jornadas de rodaje completas.</p>
 <p><strong>¿Tienen que estar encendidos los dos ordenadores a la vez?</strong>
