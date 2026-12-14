@@ -1,6 +1,6 @@
 <nav class="toc" data-l="es" aria-label="Índice"><p>Índice</p><ol><li><a href="#es-1">Presentación</a></li><li><a href="#es-2">Instalación</a></li><li><a href="#es-3">La interfaz de un vistazo</a></li><li><a href="#es-4">Volcar una tarjeta, paso a paso</a></li><li><a href="#es-5">Lo que hace Bandua durante la copia</a></li><li><a href="#es-6">Los informes</a></li><li><a href="#es-7">Reverificar una carpeta con su MHL</a></li><li><a href="#es-8">Cancelación y errores</a></li><li><a href="#es-9">Buenas prácticas en rodaje</a></li><li><a href="#es-10">Preguntas frecuentes</a></li><li><a href="#es-11">Aviso y licencia</a></li></ol></nav>
 <!--ARTICLE-->
-<article data-l="es" lang="es"><header class="ph"><img src="/assets/bandua-icon.png" alt="" width="64" height="64"><div><h1>Bandua, manual de uso</h1><p>Versión 0.3.2 (beta) · Windows y macOS</p></div></header><p class="hint">Haz clic en una imagen para ampliarla.</p><h2 id="es-1">1. Presentación</h2>
+<article data-l="es" lang="es"><header class="ph"><img src="/assets/bandua-icon.png" alt="" width="64" height="64"><div><h1>Bandua, manual de uso</h1><p>Versión 0.4.0 (beta) · Windows y macOS</p></div></header><p class="hint">Haz clic en una imagen para ampliarla.</p><h2 id="es-1">1. Presentación</h2>
 <p>Bandua vuelca tus tarjetas de cámara a uno o varios discos a la vez. Verifica cada copia frente al origen mediante un hash. Después genera un informe PDF, un log, un archivo MHL y un archivo JSON, para entregar al montador, a producción o al laboratorio.</p>
 <p>La regla es sencilla: <strong>nunca se formatea una tarjeta fiándose de una barra de progreso.</strong> Bandua solo declara una tarjeta «verificada» cuando cada archivo se ha releído desde cada disco de destino y se ha comparado con el original.</p>
 <p>Bandua es gratuito, de código abierto (licencia MIT) y no pide ni cuenta ni licencia.</p>
@@ -59,7 +59,7 @@
 <p>Al iniciar, Bandua pregunta una vez a GitHub si existe una versión más reciente (las versiones beta cuentan). Si es así, el número de versión de arriba a la derecha pasa a <strong>vX.Y.Z disponible</strong>: un clic abre la página de descarga. Nada se instala solo; descargas la nueva versión cuando lo decidas, mejor entre dos trabajos. Sin conexión, no se muestra nada y la aplicación funciona con normalidad.</p>
 <figure class="shot w520"><img src="/bandua/guide/img/12_update_es.webp" alt="Hay una nueva versión disponible" loading="lazy"></figure>
 
-<p>La rueda dentada abre los <strong>Ajustes</strong>. La casilla <strong>Buscar nuevas versiones</strong> (1) está marcada por defecto; desmárcala para que la aplicación no contacte nunca con GitHub. No se envía ningún otro dato durante esta comprobación.</p>
+<p>La rueda dentada abre los <strong>Ajustes</strong>. La casilla <strong>Buscar nuevas versiones</strong> (1) está marcada por defecto; desmárcala para que la aplicación no contacte nunca con GitHub. No se envía ningún otro dato durante esta comprobación. La casilla <strong>Reproducir un sonido al final</strong> (2), también marcada por defecto, controla el sonido que avisa del final de un volcado o de una reverificación.</p>
 <figure class="shot w620"><img src="/bandua/guide/img/13_settings_es.webp" alt="Los ajustes" loading="lazy"></figure>
 
 <h2 id="es-4">4. Volcar una tarjeta, paso a paso</h2>
@@ -162,11 +162,23 @@
 <p><strong>Todo está bien:</strong>
 1. el círculo pasa a verde, con la palabra <em>verificado</em>; la etiqueta de arriba indica <em>Verificado</em>;
 2. la franja <strong>✓ TARJETA VERIFICADA</strong> aparece unos segundos: todas las copias tienen el mismo hash que el origen;
-3. aparecen tres botones: <strong>Abrir el informe PDF</strong>, <strong>Mostrar la carpeta</strong> y <strong>Nuevo volcado</strong>.</p>
+3. aparecen tres botones: <strong>Abrir el informe PDF</strong>, <strong>Mostrar la carpeta</strong> y <strong>Nuevo volcado</strong>;
+4. una ventana verde <strong>Tarjeta verificada</strong> resume el volcado (archivos, destinos, duración, velocidad media). El botón <strong>Expulsar la tarjeta</strong> (1) la expulsa de forma segura: en cuanto la ventana indica <em>Tarjeta expulsada</em>, puedes sacarla del lector. También se ofrece <strong>Abrir el informe PDF</strong> (2). Un sonido avisa del final; puedes desactivarlo en los Ajustes.</p>
+<figure class="shot w620"><img src="/bandua/guide/img/14_done_es.webp" alt="Tarjeta verificada: expulsar la tarjeta" loading="lazy"></figure>
+
 <p>El mensaje de abajo confirma el número de archivos y destinos y la velocidad media, e indica que la tarjeta se puede expulsar. Un clic en un destino abre directamente la carpeta copiada en ese disco.</p>
 <p><strong>Algo ha fallado:</strong> el círculo pasa a rojo y aparece la franja <strong>✕ ERRORES DETECTADOS</strong>. Consulta el log y la lista de clips antes de tocar la tarjeta, y <strong>no la formatees</strong>. Ver la sección 8.</p>
 <h3>Paso 7: tarjeta siguiente</h3>
 <p>Haz clic en <strong>Nuevo volcado</strong>. Los destinos y los datos del proyecto (proyecto, día, cámara, operador) se conservan. Solo se vacían la tarjeta y las notas. Solo queda elegir la tarjeta siguiente.</p>
+<h3>Volver a lanzar una tarjeta ya volcada</h3>
+<p>Si vuelves a lanzar una tarjeta que Bandua ya ha volcado, por ejemplo tras una cancelación o para añadir un disco más, no la copia de nuevo en otra carpeta: <strong>completa la carpeta de origen</strong>.</p>
+<ul>
+<li>En cada destino, Bandua encuentra la carpeta con fecha de esta tarjeta gracias a su MHL (mismos archivos, mismos tamaños, mismas fechas).</li>
+<li>Solo se copian y verifican los archivos que faltan. Los que ya están no se copian ni se releen: para controlarlos, usa <strong>Reverificar un MHL</strong> (sección 7). En la lista de clips aparecen como <em>ya copiado</em>.</li>
+<li>Un disco que aún no tiene la tarjeta la recibe entera, en una carpeta con el mismo nombre que la original.</li>
+<li>El MHL, el informe PDF y el JSON se reescriben para cubrir toda la tarjeta. El log conserva el historial: el log anterior se guarda a continuación del nuevo.</li>
+</ul>
+<p>Otra tarjeta cuyos archivos tienen los mismos nombres, pero otros tamaños u otras fechas, nunca se mezcla con esa carpeta: va a una nueva carpeta con fecha.</p>
 <h2 id="es-5">5. Lo que hace Bandua durante la copia</h2>
 <p>Todo esto ocurre en segundo plano, sin que tengas que ajustar nada. Es lo que permite fiarse del círculo verde.</p>
 <p>Bandua trabaja en dos tiempos. Primero <strong>la copia</strong>: la tarjeta se lee una sola vez, y la lectura, el cálculo del hash y la escritura en cada disco se hacen a la vez. Después <strong>la verificación</strong>: una vez copiada toda la tarjeta y escrita físicamente en los discos, cada disco y la tarjeta se releen en paralelo (dos destinos en un mismo disco se releen uno tras otro).</p>
@@ -208,6 +220,7 @@
 </tr>
 </tbody>
 </table></div>
+<p>El PDF y el log indican también la <strong>duración y la velocidad de cada etapa</strong>: copia de la tarjeta, escritura en los discos, relectura de cada disco, segunda lectura de la tarjeta. Si un volcado te parece lento, ahí verás qué lo frena (la tarjeta, un disco, la segunda lectura).</p>
 <p>En el informe, los clips se agrupan por marca: una carpeta <code>.RDC</code> de RED cuenta como un clip, una carpeta ARRIRAW como un clip, un <code>.braw</code> como un clip, etc.</p>
 <figure class="shot w560"><img src="/bandua/guide/img/11_report_es.webp" alt="Informe PDF" loading="lazy"></figure>
 
@@ -239,7 +252,7 @@
 <p>Bandua MHL Companion está disponible para Windows y macOS en la <a href="https://github.com/tetsujin28/bandua-mhl-companion/releases">página de Releases</a> de su repositorio de GitHub.</p>
 <h2 id="es-8">8. Cancelación y errores</h2>
 <h3>Cancelar</h3>
-<p>Haz clic en <strong>Cancelar</strong> y luego en <strong>Confirmar la cancelación</strong> antes de tres segundos (dos clics, para evitar una cancelación accidental). Bandua se detiene limpiamente y no deja ningún archivo <code>.bandua-part</code>. Si cancelas durante la copia, todavía no se ha verificado nada: no se conserva ningún archivo. La franja <strong>✕ CANCELADO</strong> recuerda que no hay que formatear la tarjeta.</p>
+<p>Haz clic en <strong>Cancelar</strong> y luego en <strong>Confirmar la cancelación</strong> antes de tres segundos (dos clics, para evitar una cancelación accidental). Bandua se detiene limpiamente y no deja ningún archivo <code>.bandua-part</code>. Si cancelas durante la copia, todavía no se ha verificado nada: no se conserva ningún archivo. Si cancelas durante la verificación, los archivos ya verificados se conservan: al volver a lanzar la tarjeta, Bandua completa la misma carpeta (ver <em>Volver a lanzar una tarjeta ya volcada</em>). La franja <strong>✕ CANCELADO</strong> recuerda que no hay que formatear la tarjeta.</p>
 <h3>En caso de error</h3>
 <div class="tw"><table>
 <thead>
