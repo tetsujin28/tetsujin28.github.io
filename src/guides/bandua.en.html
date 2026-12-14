@@ -1,6 +1,6 @@
 <nav class="toc" data-l="en" aria-label="Contents"><p>Contents</p><ol><li><a href="#en-1">Overview</a></li><li><a href="#en-2">Installation</a></li><li><a href="#en-3">The interface at a glance</a></li><li><a href="#en-4">Offloading a card, step by step</a></li><li><a href="#en-5">What Bandua does during the copy</a></li><li><a href="#en-6">Reports</a></li><li><a href="#en-7">Re-verifying a folder from its MHL</a></li><li><a href="#en-8">Cancelling and errors</a></li><li><a href="#en-9">Good practice on set</a></li><li><a href="#en-10">FAQ</a></li><li><a href="#en-11">Disclaimer and license</a></li></ol></nav>
 <!--ARTICLE-->
-<article data-l="en" lang="en"><header class="ph"><img src="/assets/bandua-icon.png" alt="" width="64" height="64"><div><h1>Bandua user guide</h1><p>Version 0.3.1 (beta) · Windows and macOS</p></div></header><p class="hint">Click an image to enlarge it.</p><h2 id="en-1">1. Overview</h2>
+<article data-l="en" lang="en"><header class="ph"><img src="/assets/bandua-icon.png" alt="" width="64" height="64"><div><h1>Bandua user guide</h1><p>Version 0.3.2 (beta) · Windows and macOS</p></div></header><p class="hint">Click an image to enlarge it.</p><h2 id="en-1">1. Overview</h2>
 <p>Bandua offloads your camera cards to one or more drives at the same time. It checks every copy against the source with a hash. It then writes a PDF report, a log, an MHL file and a JSON file, to hand over to the editor, the production or the lab.</p>
 <p>The rule is simple: <strong>never format a card on the strength of a progress bar.</strong> Bandua only calls a card "verified" once every file has been read back from every destination drive and compared with the original.</p>
 <p>Bandua is free, open source (MIT License), and needs no account or license key.</p>
@@ -79,6 +79,7 @@
 <p>For each destination (1), Bandua shows:
 - the free space and the share the card will take;
 - a green gauge, which turns red with <strong>NOT ENOUGH SPACE</strong> if the card does not fit.</p>
+<p>When you start, Bandua checks again drive by drive. If two destinations are on the same drive, it needs twice the size of the card. Bandua also keeps a small margin for the reports and for file system blocks, which matter with image sequences (.ari, DNG). If space is short, the offload does not start and a message names the drive.</p>
 <p>The card is read <strong>only once</strong> to feed every destination, so adding drives does not multiply the card read time.</p>
 <p>To remove a destination, click the cross on its right. Bandua refuses a destination that is the source itself, or a folder already chosen.</p>
 <h3>Step 3: identify the card</h3>
@@ -177,6 +178,7 @@
 <li><strong>Card watched.</strong> The size and date of every file are checked before and after its copy, then the whole card is listed again at the end. A file that changes, appears or disappears fails the offload. This stops you formatting a card that was still being written to, or changed by another program.</li>
 <li><strong>Exact copy.</strong> The card's folder structure is kept as is (RED <code>.RDM</code> / <code>.RDC</code>, ARRIRAW, MXF, ProRes, BRAW and so on), and the original modification dates are preserved.</li>
 <li><strong>System files skipped.</strong> Files added by computers (<code>.DS_Store</code>, <code>.Spotlight-V100</code>, <code>.Trashes</code>, <code>.fseventsd</code>, <code>System Volume Information</code>, <code>$RECYCLE.BIN</code>, <code>Thumbs.db</code>, <code>desktop.ini</code>, macOS <code>._</code> files) are not copied.</li>
+<li><strong>No sleep.</strong> During an offload or a re-verification, the computer does not go to sleep on its own (Windows and macOS): a laptop left alone does not cut off the drives mid-copy. The screen can turn off. Closing a laptop's lid still puts it to sleep, though: keep it open.</li>
 </ol>
 <h2 id="en-6">6. Reports</h2>
 <p>In <strong>each</strong> dated folder, on <strong>each</strong> destination, Bandua writes four files, in the interface language:</p>
