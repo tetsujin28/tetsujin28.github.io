@@ -1,6 +1,6 @@
 <nav class="toc" data-l="fr" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#fr-1">Présentation</a></li><li><a href="#fr-2">Installation</a></li><li><a href="#fr-3">L&#x27;interface en un coup d&#x27;œil</a></li><li><a href="#fr-4">Décharger une carte, pas à pas</a></li><li><a href="#fr-5">Ce que Bandua fait pendant la copie</a></li><li><a href="#fr-6">Les rapports</a></li><li><a href="#fr-7">Re-vérifier un dossier avec son MHL</a></li><li><a href="#fr-8">Annulation et erreurs</a></li><li><a href="#fr-9">Bonnes pratiques de plateau</a></li><li><a href="#fr-10">Questions fréquentes</a></li><li><a href="#fr-11">Avertissement et licence</a></li></ol></nav>
 <!--ARTICLE-->
-<article data-l="fr" lang="fr"><header class="ph"><img src="/assets/bandua-icon.png" alt="" width="64" height="64"><div><h1>Bandua, mode d'emploi</h1><p>Version 0.3.2 (bêta) · Windows et macOS</p></div></header><p class="hint">Cliquez sur une image pour l'agrandir.</p><h2 id="fr-1">1. Présentation</h2>
+<article data-l="fr" lang="fr"><header class="ph"><img src="/assets/bandua-icon.png" alt="" width="64" height="64"><div><h1>Bandua, mode d'emploi</h1><p>Version 0.4.0 (bêta) · Windows et macOS</p></div></header><p class="hint">Cliquez sur une image pour l'agrandir.</p><h2 id="fr-1">1. Présentation</h2>
 <p>Bandua décharge vos cartes caméra vers un ou plusieurs disques en même temps. Il vérifie chaque copie par rapport à la source grâce à un hash. Il produit ensuite un rapport PDF, un log, un fichier MHL et un fichier JSON, à transmettre au monteur, à la production ou au labo.</p>
 <p>Le principe est simple : <strong>on ne formate jamais une carte sur la foi d'une barre de progression.</strong> Bandua ne déclare une carte « vérifiée » qu'une fois chaque fichier relu depuis chaque disque de destination et comparé à l'original.</p>
 <p>Bandua est gratuit, open source (licence MIT) et ne demande ni compte ni licence.</p>
@@ -59,7 +59,7 @@
 <p>Au lancement, Bandua demande une fois à GitHub si une version plus récente existe (les versions bêta comptent). Si c'est le cas, le numéro de version en haut à droite devient <strong>vX.Y.Z disponible</strong> : un clic ouvre la page de téléchargement. Rien ne s'installe tout seul ; vous téléchargez la nouvelle version quand vous le décidez, de préférence entre deux travaux. Hors ligne, rien ne s'affiche et l'application fonctionne normalement.</p>
 <figure class="shot w520"><img src="/bandua/guide/img/12_update_fr.webp" alt="Une nouvelle version est disponible" loading="lazy"></figure>
 
-<p>La roue dentée ouvre les <strong>Réglages</strong>. La case <strong>Vérifier les nouvelles versions</strong> (1) est cochée par défaut ; décochez-la pour que l'application ne contacte jamais GitHub. Aucune autre donnée n'est envoyée lors de cette vérification.</p>
+<p>La roue dentée ouvre les <strong>Réglages</strong>. La case <strong>Vérifier les nouvelles versions</strong> (1) est cochée par défaut ; décochez-la pour que l'application ne contacte jamais GitHub. Aucune autre donnée n'est envoyée lors de cette vérification. La case <strong>Jouer un son à la fin</strong> (2), cochée elle aussi par défaut, règle le son qui signale la fin d'un déchargement ou d'une re-vérification.</p>
 <figure class="shot w620"><img src="/bandua/guide/img/13_settings_fr.webp" alt="Les réglages" loading="lazy"></figure>
 
 <h2 id="fr-4">4. Décharger une carte, pas à pas</h2>
@@ -162,11 +162,23 @@
 <p><strong>Tout est bon :</strong>
 1. le cercle passe au vert, avec la mention <em>vérifié</em> ; la pastille en haut indique <em>Vérifié</em> ;
 2. le bandeau <strong>✓ CARTE VÉRIFIÉE</strong> s'affiche quelques secondes : toutes les copies ont le même hash que la source ;
-3. trois boutons apparaissent : <strong>Ouvrir le rapport PDF</strong>, <strong>Afficher le dossier</strong> et <strong>Nouveau déchargement</strong>.</p>
+3. trois boutons apparaissent : <strong>Ouvrir le rapport PDF</strong>, <strong>Afficher le dossier</strong> et <strong>Nouveau déchargement</strong> ;
+4. une fenêtre verte <strong>Carte vérifiée</strong> résume le déchargement (fichiers, destinations, durée, débit moyen). Le bouton <strong>Éjecter la carte</strong> (1) l'éjecte proprement : dès que la fenêtre affiche <em>Carte éjectée</em>, vous pouvez la retirer du lecteur. <strong>Ouvrir le rapport PDF</strong> (2) est aussi proposé. Un son signale la fin ; il se coupe dans les Réglages.</p>
+<figure class="shot w620"><img src="/bandua/guide/img/14_done_fr.webp" alt="Carte vérifiée : éjecter la carte" loading="lazy"></figure>
+
 <p>Le message du bas confirme le nombre de fichiers, de destinations et le débit moyen, puis indique que la carte peut être éjectée. Un clic sur une destination ouvre directement le dossier copié sur ce disque.</p>
 <p><strong>Un problème est survenu :</strong> le cercle passe au rouge et un bandeau <strong>✕ ERREURS DÉTECTÉES</strong> apparaît. Consultez le log et la liste des clips avant de toucher à la carte, et <strong>ne la formatez pas</strong>. Voir la section 8.</p>
 <h3>Étape 7 : carte suivante</h3>
 <p>Cliquez sur <strong>Nouveau déchargement</strong>. Les destinations et les informations du projet (projet, jour, caméra, opérateur) sont conservées. Seuls la carte et les notes sont vidés. Il ne reste qu'à choisir la carte suivante.</p>
+<h3>Relancer une carte déjà déchargée</h3>
+<p>Si vous relancez une carte que Bandua a déjà déchargée, par exemple après une annulation ou pour ajouter un disque de plus, il ne la recopie pas dans un nouveau dossier : il <strong>complète le dossier d'origine</strong>.</p>
+<ul>
+<li>Sur chaque destination, Bandua retrouve le dossier daté de cette carte grâce à son MHL (mêmes fichiers, mêmes tailles, mêmes dates).</li>
+<li>Seuls les fichiers qui manquent sont copiés et vérifiés. Ceux qui sont déjà là ne sont ni recopiés ni relus : pour les contrôler, utilisez <strong>Re-vérifier un MHL</strong> (section 7). Dans la liste des clips, ils apparaissent comme <em>déjà copié</em>.</li>
+<li>Un disque qui n'a pas encore la carte la reçoit en entier, dans un dossier qui porte le même nom que l'original.</li>
+<li>Le MHL, le rapport PDF et le JSON sont réécrits pour couvrir toute la carte. Le log, lui, garde l'historique : le log précédent est conservé à la suite du nouveau.</li>
+</ul>
+<p>Une autre carte dont les fichiers portent les mêmes noms, mais avec d'autres tailles ou d'autres dates, n'est jamais mélangée à ce dossier : elle part dans un nouveau dossier daté.</p>
 <h2 id="fr-5">5. Ce que Bandua fait pendant la copie</h2>
 <p>Ce qui suit se passe en arrière-plan, sans réglage de votre part. C'est ce qui permet de faire confiance au cercle vert.</p>
 <p>Bandua travaille en deux temps. D'abord <strong>la copie</strong> : la carte est lue une seule fois, et la lecture, le calcul du hash et l'écriture sur chaque disque se font en même temps. Ensuite <strong>la vérification</strong> : une fois toute la carte copiée et écrite physiquement sur les disques, chaque disque et la carte sont relus en parallèle (deux destinations sur un même disque sont relues l'une après l'autre).</p>
@@ -208,6 +220,7 @@
 </tr>
 </tbody>
 </table></div>
+<p>Le PDF et le log indiquent aussi la <strong>durée et le débit de chaque étape</strong> : copie de la carte, écriture sur les disques, relecture de chaque disque, seconde lecture de la carte. Si un déchargement vous semble lent, c'est là que vous verrez ce qui le ralentit (la carte, un disque, la seconde lecture).</p>
 <p>Dans le rapport, les clips sont regroupés par marque : un dossier <code>.RDC</code> RED compte pour un clip, un dossier ARRIRAW pour un clip, un <code>.braw</code> pour un clip, etc.</p>
 <figure class="shot w560"><img src="/bandua/guide/img/11_report_fr.webp" alt="Rapport PDF" loading="lazy"></figure>
 
@@ -239,7 +252,7 @@
 <p>Bandua MHL Companion est disponible pour Windows et macOS sur la <a href="https://github.com/tetsujin28/bandua-mhl-companion/releases">page des Releases</a> de son dépôt GitHub.</p>
 <h2 id="fr-8">8. Annulation et erreurs</h2>
 <h3>Annuler</h3>
-<p>Cliquez sur <strong>Annuler</strong>, puis sur <strong>Confirmer l'annulation</strong> dans les trois secondes (deux clics, pour éviter une annulation accidentelle). Bandua s'arrête proprement et ne laisse aucun fichier <code>.bandua-part</code> derrière lui. Si vous annulez pendant la copie, rien n'a encore été vérifié : aucun fichier n'est gardé. Le bandeau <strong>✕ ANNULÉ</strong> rappelle de ne pas formater la carte.</p>
+<p>Cliquez sur <strong>Annuler</strong>, puis sur <strong>Confirmer l'annulation</strong> dans les trois secondes (deux clics, pour éviter une annulation accidentelle). Bandua s'arrête proprement et ne laisse aucun fichier <code>.bandua-part</code> derrière lui. Si vous annulez pendant la copie, rien n'a encore été vérifié : aucun fichier n'est gardé. Si vous annulez pendant la vérification, les fichiers déjà vérifiés sont gardés : en relançant la carte, Bandua complète le même dossier (voir <em>Relancer une carte déjà déchargée</em>). Le bandeau <strong>✕ ANNULÉ</strong> rappelle de ne pas formater la carte.</p>
 <h3>En cas d'erreur</h3>
 <div class="tw"><table>
 <thead>
