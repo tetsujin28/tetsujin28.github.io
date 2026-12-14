@@ -1,6 +1,6 @@
 <nav class="toc" data-l="es" aria-label="Índice"><p>Índice</p><ol><li><a href="#es-1">Presentación</a></li><li><a href="#es-2">Instalación</a></li><li><a href="#es-3">La interfaz de un vistazo</a></li><li><a href="#es-4">Volcar una tarjeta, paso a paso</a></li><li><a href="#es-5">Lo que hace Bandua durante la copia</a></li><li><a href="#es-6">Los informes</a></li><li><a href="#es-7">Reverificar una carpeta con su MHL</a></li><li><a href="#es-8">Cancelación y errores</a></li><li><a href="#es-9">Buenas prácticas en rodaje</a></li><li><a href="#es-10">Preguntas frecuentes</a></li><li><a href="#es-11">Aviso y licencia</a></li></ol></nav>
 <!--ARTICLE-->
-<article data-l="es" lang="es"><header class="ph"><img src="/assets/bandua-icon.png" alt="" width="64" height="64"><div><h1>Bandua, manual de uso</h1><p>Versión 0.3.1 (beta) · Windows y macOS</p></div></header><p class="hint">Haz clic en una imagen para ampliarla.</p><h2 id="es-1">1. Presentación</h2>
+<article data-l="es" lang="es"><header class="ph"><img src="/assets/bandua-icon.png" alt="" width="64" height="64"><div><h1>Bandua, manual de uso</h1><p>Versión 0.3.2 (beta) · Windows y macOS</p></div></header><p class="hint">Haz clic en una imagen para ampliarla.</p><h2 id="es-1">1. Presentación</h2>
 <p>Bandua vuelca tus tarjetas de cámara a uno o varios discos a la vez. Verifica cada copia frente al origen mediante un hash. Después genera un informe PDF, un log, un archivo MHL y un archivo JSON, para entregar al montador, a producción o al laboratorio.</p>
 <p>La regla es sencilla: <strong>nunca se formatea una tarjeta fiándose de una barra de progreso.</strong> Bandua solo declara una tarjeta «verificada» cuando cada archivo se ha releído desde cada disco de destino y se ha comparado con el original.</p>
 <p>Bandua es gratuito, de código abierto (licencia MIT) y no pide ni cuenta ni licencia.</p>
@@ -79,6 +79,7 @@
 <p>Para cada destino (1), Bandua muestra:
 - el espacio libre y la parte que ocupará la tarjeta;
 - un indicador verde, que pasa a rojo con <strong>ESPACIO INSUFICIENTE</strong> si la tarjeta no cabe.</p>
+<p>Al arrancar, Bandua vuelve a calcularlo disco por disco. Si dos destinos están en el mismo disco, hace falta el doble del tamaño de la tarjeta. Bandua también reserva un pequeño margen para los informes y los bloques del sistema de archivos, que cuentan con las secuencias de imágenes (.ari, DNG). Si falta espacio, el volcado no arranca y un mensaje indica el disco afectado.</p>
 <p>La tarjeta se lee <strong>una sola vez</strong> para alimentar todos los destinos. Añadir discos no multiplica el tiempo de lectura de la tarjeta.</p>
 <p>Para quitar un destino, haz clic en la cruz de su derecha. Bandua rechaza un destino igual al origen, o una carpeta ya elegida.</p>
 <h3>Paso 3: identificar la tarjeta</h3>
@@ -177,6 +178,7 @@
 <li><strong>Vigilancia de la tarjeta.</strong> El tamaño y la fecha de cada archivo se controlan antes y después de su copia, y al final se hace un nuevo inventario completo de la tarjeta. Un archivo que cambia, aparece o desaparece hace fallar el volcado. Así se evita formatear una tarjeta que todavía se estaba escribiendo, o que otro programa ha modificado.</li>
 <li><strong>Copia idéntica.</strong> Se respeta la estructura de carpetas de la tarjeta (RED <code>.RDM</code> / <code>.RDC</code>, ARRIRAW, MXF, ProRes, BRAW, etc.), y se conservan las fechas de modificación originales.</li>
 <li><strong>Archivos de sistema ignorados.</strong> Los archivos que añaden los ordenadores (<code>.DS_Store</code>, <code>.Spotlight-V100</code>, <code>.Trashes</code>, <code>.fseventsd</code>, <code>System Volume Information</code>, <code>$RECYCLE.BIN</code>, <code>Thumbs.db</code>, <code>desktop.ini</code>, archivos <code>._</code> de macOS) no se copian.</li>
+<li><strong>Sin reposo.</strong> Durante un volcado o una reverificación, el ordenador no entra en reposo por sí solo (Windows y macOS): un portátil que se deja solo no corta los discos en plena copia. La pantalla puede apagarse. En cambio, cerrar la tapa de un portátil sigue poniéndolo en reposo: déjala abierta.</li>
 </ol>
 <h2 id="es-6">6. Los informes</h2>
 <p>En <strong>cada</strong> carpeta con fecha, en <strong>cada</strong> destino, Bandua escribe cuatro archivos, en el idioma de la interfaz:</p>

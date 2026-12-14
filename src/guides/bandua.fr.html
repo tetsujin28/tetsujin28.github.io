@@ -1,6 +1,6 @@
 <nav class="toc" data-l="fr" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#fr-1">Présentation</a></li><li><a href="#fr-2">Installation</a></li><li><a href="#fr-3">L&#x27;interface en un coup d&#x27;œil</a></li><li><a href="#fr-4">Décharger une carte, pas à pas</a></li><li><a href="#fr-5">Ce que Bandua fait pendant la copie</a></li><li><a href="#fr-6">Les rapports</a></li><li><a href="#fr-7">Re-vérifier un dossier avec son MHL</a></li><li><a href="#fr-8">Annulation et erreurs</a></li><li><a href="#fr-9">Bonnes pratiques de plateau</a></li><li><a href="#fr-10">Questions fréquentes</a></li><li><a href="#fr-11">Avertissement et licence</a></li></ol></nav>
 <!--ARTICLE-->
-<article data-l="fr" lang="fr"><header class="ph"><img src="/assets/bandua-icon.png" alt="" width="64" height="64"><div><h1>Bandua, mode d'emploi</h1><p>Version 0.3.1 (bêta) · Windows et macOS</p></div></header><p class="hint">Cliquez sur une image pour l'agrandir.</p><h2 id="fr-1">1. Présentation</h2>
+<article data-l="fr" lang="fr"><header class="ph"><img src="/assets/bandua-icon.png" alt="" width="64" height="64"><div><h1>Bandua, mode d'emploi</h1><p>Version 0.3.2 (bêta) · Windows et macOS</p></div></header><p class="hint">Cliquez sur une image pour l'agrandir.</p><h2 id="fr-1">1. Présentation</h2>
 <p>Bandua décharge vos cartes caméra vers un ou plusieurs disques en même temps. Il vérifie chaque copie par rapport à la source grâce à un hash. Il produit ensuite un rapport PDF, un log, un fichier MHL et un fichier JSON, à transmettre au monteur, à la production ou au labo.</p>
 <p>Le principe est simple : <strong>on ne formate jamais une carte sur la foi d'une barre de progression.</strong> Bandua ne déclare une carte « vérifiée » qu'une fois chaque fichier relu depuis chaque disque de destination et comparé à l'original.</p>
 <p>Bandua est gratuit, open source (licence MIT) et ne demande ni compte ni licence.</p>
@@ -79,6 +79,7 @@
 <p>Pour chaque destination (1), Bandua affiche :
 - l'espace libre et la part que la carte va occuper ;
 - une jauge verte, qui passe au rouge avec la mention <strong>ESPACE INSUFFISANT</strong> si la carte ne rentre pas.</p>
+<p>Au lancement, Bandua refait le calcul disque par disque. Si deux destinations sont sur le même disque, il faut deux fois la taille de la carte. Bandua garde aussi une petite marge pour les rapports et pour les blocs du système de fichiers, qui comptent avec les séquences d'images (.ari, DNG). S'il manque de la place, le déchargement ne démarre pas et un message indique le disque concerné.</p>
 <p>La carte n'est lue qu'<strong>une seule fois</strong> pour alimenter toutes les destinations. Le nombre de disques ne multiplie donc pas le temps de lecture de la carte.</p>
 <p>Pour retirer une destination, cliquez sur la croix à sa droite. Bandua refuse une destination identique à la source, ou un dossier déjà choisi.</p>
 <h3>Étape 3 : identifier la carte</h3>
@@ -177,6 +178,7 @@
 <li><strong>Surveillance de la carte.</strong> La taille et la date de chaque fichier sont contrôlées avant et après la copie, puis un nouvel inventaire complet de la carte est fait à la fin. Un fichier qui change, apparaît ou disparaît fait échouer le déchargement. Cela évite de formater une carte encore en cours d'écriture, ou modifiée par un autre logiciel.</li>
 <li><strong>Copie à l'identique.</strong> L'arborescence de la carte est respectée (structures RED <code>.RDM</code> / <code>.RDC</code>, ARRIRAW, MXF, ProRes, BRAW, etc.), et les dates de modification d'origine sont conservées.</li>
 <li><strong>Fichiers système ignorés.</strong> Les fichiers ajoutés par les ordinateurs (<code>.DS_Store</code>, <code>.Spotlight-V100</code>, <code>.Trashes</code>, <code>.fseventsd</code>, <code>System Volume Information</code>, <code>$RECYCLE.BIN</code>, <code>Thumbs.db</code>, <code>desktop.ini</code>, fichiers <code>._</code> de macOS) ne sont pas copiés.</li>
+<li><strong>Pas de mise en veille.</strong> Pendant un déchargement ou une re-vérification, l'ordinateur ne se met pas en veille de lui-même (Windows et macOS) : un portable laissé seul ne coupe pas les disques en pleine copie. L'écran peut s'éteindre. En revanche, fermer le capot d'un portable le met toujours en veille : laissez-le ouvert.</li>
 </ol>
 <h2 id="fr-6">6. Les rapports</h2>
 <p>Dans <strong>chaque</strong> dossier daté, sur <strong>chaque</strong> destination, Bandua écrit quatre fichiers, dans la langue de l'interface :</p>
