@@ -1,6 +1,6 @@
 <nav class="toc" data-l="fr" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#fr-1">Présentation</a></li><li><a href="#fr-2">Installation</a></li><li><a href="#fr-3">Choisir les rushes</a></li><li><a href="#fr-4">Lancer le contrôle</a></li><li><a href="#fr-5">Lire le résultat</a></li><li><a href="#fr-6">Exporter le rapport</a></li><li><a href="#fr-7">Les statuts en détail</a></li><li><a href="#fr-8">Formats reconnus</a></li><li><a href="#fr-9">Bonnes pratiques</a></li><li><a href="#fr-10">Questions fréquentes</a></li><li><a href="#fr-11">Avertissement et licence</a></li></ol></nav>
 <!--ARTICLE-->
-<article data-l="fr" lang="fr"><header class="ph"><img src="/assets/companion-icon.png" alt="" width="64" height="64"><div><h1>Bandua MHL Companion, mode d'emploi</h1><p>Version 0.2.0 · Windows et macOS</p></div></header><p class="hint">Cliquez sur une image pour l'agrandir.</p><h2 id="fr-1">1. Présentation</h2>
+<article data-l="fr" lang="fr"><header class="ph"><img src="/assets/companion-icon.png" alt="" width="64" height="64"><div><h1>Bandua MHL Companion, mode d'emploi</h1><p>Version 0.3.0 · Windows et macOS</p></div></header><p class="hint">Cliquez sur une image pour l'agrandir.</p><h2 id="fr-1">1. Présentation</h2>
 <p>Vous venez de recevoir des rushes, sur un disque ou par téléchargement. Quelque chose s'est-il abîmé en route ? Bandua MHL Companion relit chaque fichier, le compare au fichier MHL qui l'accompagne et vous dit, clip par clip, ce qui est intact et ce qui ne l'est pas.</p>
 <p>Un <strong>MHL</strong> est la liste des fichiers d'une copie, avec leur taille et leur empreinte (hash), écrite par le logiciel qui a déchargé les cartes sur le plateau. Si un fichier change, même d'un seul octet, son empreinte change : c'est ce que l'app vérifie.</p>
 <p>L'app s'adresse à ceux qui <strong>reçoivent</strong> les rushes : monteur, assistant de montage, labo, post-production, production, réalisateur. Elle est le compagnon de <a href="https://github.com/tetsujin28/bandua">Bandua</a>, l'app de déchargement du même auteur, mais elle lit aussi les MHL écrits par Silverstack, ShotPut Pro, Hedge et les autres.</p>
@@ -44,7 +44,7 @@
 <p>Au lancement, Bandua MHL Companion demande une fois à GitHub si une version plus récente existe (les versions bêta comptent). Si c'est le cas, le numéro de version en haut à droite devient <strong>vX.Y.Z disponible</strong> : un clic ouvre la page de téléchargement. Rien ne s'installe tout seul ; vous téléchargez la nouvelle version quand vous le décidez, de préférence entre deux travaux. Hors ligne, rien ne s'affiche et l'application fonctionne normalement.</p>
 <figure class="shot w520"><img src="/companion/guide/img/09_update_fr.webp" alt="Une nouvelle version est disponible" loading="lazy"></figure>
 
-<p>La roue dentée ouvre les <strong>Réglages</strong>. La case <strong>Vérifier les nouvelles versions</strong> (1) est cochée par défaut ; décochez-la pour que l'application ne contacte jamais GitHub. Aucune autre donnée n'est envoyée lors de cette vérification.</p>
+<p>La roue dentée ouvre les <strong>Réglages</strong>. La case <strong>Vérifier les nouvelles versions</strong> (1) est cochée par défaut ; décochez-la pour que l'application ne contacte jamais GitHub. Aucune autre donnée n'est envoyée lors de cette vérification. La case <strong>Jouer un son à la fin</strong> (2), cochée elle aussi par défaut, règle le son qui signale la fin du contrôle.</p>
 <figure class="shot w620"><img src="/companion/guide/img/10_settings_fr.webp" alt="Les réglages" loading="lazy"></figure>
 
 <h2 id="fr-3">3. Choisir les rushes</h2>
@@ -76,7 +76,7 @@
 <li>les <strong>problèmes</strong> s'affichent au fur et à mesure, sans attendre la fin ;</li>
 <li>le bouton devient <strong>Annuler</strong>. Cliquez dessus, puis sur <strong>Confirmer l'annulation</strong> dans les trois secondes. Un contrôle interrompu donne un résultat incomplet.</li>
 </ol>
-<p>Chaque fichier est relu <strong>depuis le disque</strong>, en contournant le cache du système. Le contrôle porte donc vraiment sur ce qui est écrit sur le disque. Le temps dépend surtout de la vitesse du disque : comptez la durée d'une lecture complète des rushes.</p>
+<p>Chaque fichier est relu <strong>depuis le disque</strong>, en contournant le cache du système. Le contrôle porte donc vraiment sur ce qui est écrit sur le disque. Le temps dépend surtout de la vitesse du disque : comptez la durée d'une lecture complète des rushes. Pendant le contrôle, l'ordinateur ne se met pas en veille de lui-même (Windows et macOS) ; l'écran peut s'éteindre, mais laissez ouvert le capot d'un portable.</p>
 <h2 id="fr-5">5. Lire le résultat</h2>
 <h3>Tout est bon</h3>
 <figure class="shot w860"><img src="/companion/guide/img/08_ok_fr.webp" alt="Rushes intacts" loading="lazy"></figure>
@@ -86,6 +86,9 @@
 <li>Le bandeau <strong>✓ RUSHES INTACTS</strong> confirme que chaque fichier est identique à son MHL.</li>
 <li>Chaque fiche MHL indique <em>intact</em>.</li>
 </ol>
+<p>Une fenêtre verte <strong>Rushes intacts</strong> résume le contrôle (nombre de fichiers, durée, débit moyen) et propose <strong>Exporter le rapport</strong> (1). Un son signale la fin, deux notes montantes si tout est intact, descendantes s'il y a des problèmes ; il se coupe dans les Réglages.</p>
+<figure class="shot w620"><img src="/companion/guide/img/11_done_fr.webp" alt="Rushes intacts" loading="lazy"></figure>
+
 <h3>Il y a des problèmes</h3>
 <figure class="shot w860"><img src="/companion/guide/img/04_problems_fr.webp" alt="Fichiers problématiques" loading="lazy"></figure>
 

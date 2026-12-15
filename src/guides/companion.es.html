@@ -1,6 +1,6 @@
 <nav class="toc" data-l="es" aria-label="Índice"><p>Índice</p><ol><li><a href="#es-1">Presentación</a></li><li><a href="#es-2">Instalación</a></li><li><a href="#es-3">Elegir el material</a></li><li><a href="#es-4">Iniciar el control</a></li><li><a href="#es-5">Leer el resultado</a></li><li><a href="#es-6">Exportar el informe</a></li><li><a href="#es-7">Los estados en detalle</a></li><li><a href="#es-8">Formatos reconocidos</a></li><li><a href="#es-9">Buenas prácticas</a></li><li><a href="#es-10">Preguntas frecuentes</a></li><li><a href="#es-11">Aviso y licencia</a></li></ol></nav>
 <!--ARTICLE-->
-<article data-l="es" lang="es"><header class="ph"><img src="/assets/companion-icon.png" alt="" width="64" height="64"><div><h1>Bandua MHL Companion, manual de uso</h1><p>Versión 0.2.0 · Windows y macOS</p></div></header><p class="hint">Haz clic en una imagen para ampliarla.</p><h2 id="es-1">1. Presentación</h2>
+<article data-l="es" lang="es"><header class="ph"><img src="/assets/companion-icon.png" alt="" width="64" height="64"><div><h1>Bandua MHL Companion, manual de uso</h1><p>Versión 0.3.0 · Windows y macOS</p></div></header><p class="hint">Haz clic en una imagen para ampliarla.</p><h2 id="es-1">1. Presentación</h2>
 <p>Acabas de recibir material, en un disco o por descarga. ¿Se ha dañado algo por el camino? Bandua MHL Companion vuelve a leer cada archivo, lo compara con el archivo MHL que lo acompaña y te dice, clip por clip, qué está intacto y qué no.</p>
 <p>Un <strong>MHL</strong> es la lista de los archivos de una copia, con su tamaño y su huella (hash), escrita por el programa que volcó las tarjetas en el rodaje. Si un archivo cambia, aunque sea un solo byte, su huella cambia: eso es lo que comprueba la app.</p>
 <p>La app está pensada para quien <strong>recibe</strong> el material: montador, ayudante de montaje, laboratorio, postproducción, producción, director. Es la compañera de <a href="https://github.com/tetsujin28/bandua">Bandua</a>, la app de volcado del mismo autor, pero también lee los MHL escritos por Silverstack, ShotPut Pro, Hedge y otros.</p>
@@ -44,7 +44,7 @@
 <p>Al iniciar, Bandua MHL Companion pregunta una vez a GitHub si existe una versión más reciente (las versiones beta cuentan). Si es así, el número de versión de arriba a la derecha pasa a <strong>vX.Y.Z disponible</strong>: un clic abre la página de descarga. Nada se instala solo; descargas la nueva versión cuando lo decidas, mejor entre dos trabajos. Sin conexión, no se muestra nada y la aplicación funciona con normalidad.</p>
 <figure class="shot w520"><img src="/companion/guide/img/09_update_es.webp" alt="Hay una nueva versión disponible" loading="lazy"></figure>
 
-<p>La rueda dentada abre los <strong>Ajustes</strong>. La casilla <strong>Buscar nuevas versiones</strong> (1) está marcada por defecto; desmárcala para que la aplicación no contacte nunca con GitHub. No se envía ningún otro dato durante esta comprobación.</p>
+<p>La rueda dentada abre los <strong>Ajustes</strong>. La casilla <strong>Buscar nuevas versiones</strong> (1) está marcada por defecto; desmárcala para que la aplicación no contacte nunca con GitHub. No se envía ningún otro dato durante esta comprobación. La casilla <strong>Reproducir un sonido al final</strong> (2), también marcada por defecto, controla el sonido que avisa del final del control.</p>
 <figure class="shot w620"><img src="/companion/guide/img/10_settings_es.webp" alt="Los ajustes" loading="lazy"></figure>
 
 <h2 id="es-3">3. Elegir el material</h2>
@@ -76,7 +76,7 @@
 <li>los <strong>problemas</strong> aparecen a medida que se encuentran, sin esperar al final;</li>
 <li>el botón pasa a <strong>Cancelar</strong>. Haz clic en él y luego en <strong>Confirmar la cancelación</strong> antes de tres segundos. Un control interrumpido da un resultado incompleto.</li>
 </ol>
-<p>Cada archivo se relee <strong>desde el disco</strong>, evitando la caché del sistema, así que el control cubre de verdad lo que está escrito en el disco. El tiempo depende sobre todo de la velocidad del disco: cuenta lo que dura una lectura completa del material.</p>
+<p>Cada archivo se relee <strong>desde el disco</strong>, evitando la caché del sistema, así que el control cubre de verdad lo que está escrito en el disco. El tiempo depende sobre todo de la velocidad del disco: cuenta lo que dura una lectura completa del material. Durante el control, el ordenador no entra en reposo por sí solo (Windows y macOS); la pantalla puede apagarse, pero deja abierta la tapa del portátil.</p>
 <h2 id="es-5">5. Leer el resultado</h2>
 <h3>Todo está bien</h3>
 <figure class="shot w860"><img src="/companion/guide/img/08_ok_es.webp" alt="Material intacto" loading="lazy"></figure>
@@ -86,6 +86,9 @@
 <li>La franja <strong>✓ MATERIAL INTACTO</strong> confirma que cada archivo es idéntico a su MHL.</li>
 <li>Cada ficha MHL indica <em>intacto</em>.</li>
 </ol>
+<p>Una ventana verde <strong>Material intacto</strong> resume el control (número de archivos, duración, velocidad media) y propone <strong>Exportar el informe</strong> (1). Un sonido avisa del final, dos notas ascendentes si todo está intacto, descendentes si hay problemas; puedes desactivarlo en los Ajustes.</p>
+<figure class="shot w620"><img src="/companion/guide/img/11_done_es.webp" alt="Material intacto" loading="lazy"></figure>
+
 <h3>Hay problemas</h3>
 <figure class="shot w860"><img src="/companion/guide/img/04_problems_es.webp" alt="Archivos con problemas" loading="lazy"></figure>
 
