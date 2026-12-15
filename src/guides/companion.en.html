@@ -1,6 +1,6 @@
 <nav class="toc" data-l="en" aria-label="Contents"><p>Contents</p><ol><li><a href="#en-1">Overview</a></li><li><a href="#en-2">Installation</a></li><li><a href="#en-3">Choosing the footage</a></li><li><a href="#en-4">Running the check</a></li><li><a href="#en-5">Reading the result</a></li><li><a href="#en-6">Exporting the report</a></li><li><a href="#en-7">Statuses in detail</a></li><li><a href="#en-8">Supported formats</a></li><li><a href="#en-9">Good practice</a></li><li><a href="#en-10">FAQ</a></li><li><a href="#en-11">Disclaimer and license</a></li></ol></nav>
 <!--ARTICLE-->
-<article data-l="en" lang="en"><header class="ph"><img src="/assets/companion-icon.png" alt="" width="64" height="64"><div><h1>Bandua MHL Companion user guide</h1><p>Version 0.2.0 · Windows and macOS</p></div></header><p class="hint">Click an image to enlarge it.</p><h2 id="en-1">1. Overview</h2>
+<article data-l="en" lang="en"><header class="ph"><img src="/assets/companion-icon.png" alt="" width="64" height="64"><div><h1>Bandua MHL Companion user guide</h1><p>Version 0.3.0 · Windows and macOS</p></div></header><p class="hint">Click an image to enlarge it.</p><h2 id="en-1">1. Overview</h2>
 <p>You have just received footage, on a drive or as a download. Did anything get damaged on the way? Bandua MHL Companion reads every file back, compares it with the MHL file that came with it, and tells you, clip by clip, what is intact and what is not.</p>
 <p>An <strong>MHL</strong> is the list of the files in a copy, with their size and fingerprint (hash), written by the software that offloaded the cards on set. If a file changes, even by a single byte, its fingerprint changes: that is what the app checks.</p>
 <p>The app is made for the people who <strong>receive</strong> the footage: editor, assistant editor, lab, post-production, production, director. It is the companion of <a href="https://github.com/tetsujin28/bandua">Bandua</a>, the offload app by the same author, but it also reads MHL files written by Silverstack, ShotPut Pro, Hedge and others.</p>
@@ -44,7 +44,7 @@
 <p>At startup, Bandua MHL Companion asks GitHub once whether a newer version exists (beta versions count). If so, the version number at the top right turns into <strong>vX.Y.Z available</strong>: one click opens the download page. Nothing installs itself; you download the new version when you decide to, ideally between two jobs. When offline, nothing is shown and the app works as usual.</p>
 <figure class="shot w520"><img src="/companion/guide/img/09_update_en.webp" alt="A new version is available" loading="lazy"></figure>
 
-<p>The gear opens the <strong>Settings</strong>. The <strong>Check for new versions</strong> box (1) is ticked by default; untick it so the app never contacts GitHub. No other data is sent during this check.</p>
+<p>The gear opens the <strong>Settings</strong>. The <strong>Check for new versions</strong> box (1) is ticked by default; untick it so the app never contacts GitHub. No other data is sent during this check. The <strong>Play a sound at the end</strong> box (2), also ticked by default, controls the sound that marks the end of the check.</p>
 <figure class="shot w620"><img src="/companion/guide/img/10_settings_en.webp" alt="The settings" loading="lazy"></figure>
 
 <h2 id="en-3">3. Choosing the footage</h2>
@@ -76,7 +76,7 @@
 <li><strong>problems</strong> appear as they are found, without waiting for the end;</li>
 <li>the button becomes <strong>Cancel</strong>. Click it, then <strong>Confirm cancel</strong> within three seconds. A cancelled check gives an incomplete result.</li>
 </ol>
-<p>Every file is read back <strong>from the drive</strong>, with the system cache bypassed, so the check really covers what is written on the drive. The time mostly depends on the drive speed: count the time of a full read of the footage.</p>
+<p>Every file is read back <strong>from the drive</strong>, with the system cache bypassed, so the check really covers what is written on the drive. The time mostly depends on the drive speed: count the time of a full read of the footage. During the check, the computer does not go to sleep on its own (Windows and macOS); the screen can turn off, but keep a laptop's lid open.</p>
 <h2 id="en-5">5. Reading the result</h2>
 <h3>All good</h3>
 <figure class="shot w860"><img src="/companion/guide/img/08_ok_en.webp" alt="Footage intact" loading="lazy"></figure>
@@ -86,6 +86,9 @@
 <li>The <strong>✓ FOOTAGE INTACT</strong> banner confirms that every file matches its MHL.</li>
 <li>Each MHL card reads <em>intact</em>.</li>
 </ol>
+<p>A green <strong>Footage intact</strong> window sums up the check (number of files, duration, average speed) and offers <strong>Export the report</strong> (1). A sound marks the end, two rising notes if everything is intact, falling ones if there are problems; you can turn it off in the Settings.</p>
+<figure class="shot w620"><img src="/companion/guide/img/11_done_en.webp" alt="Footage intact" loading="lazy"></figure>
+
 <h3>There are problems</h3>
 <figure class="shot w860"><img src="/companion/guide/img/04_problems_en.webp" alt="Problem files" loading="lazy"></figure>
 
