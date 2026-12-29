@@ -1,6 +1,6 @@
 <nav class="toc" data-l="es" aria-label="Índice"><p>Índice</p><ol><li><a href="#es-1">Presentación</a></li><li><a href="#es-2">Instalación</a></li><li><a href="#es-3">La interfaz de un vistazo</a></li><li><a href="#es-4">Volcar una tarjeta, paso a paso</a></li><li><a href="#es-5">Lo que hace Bandua durante la copia</a></li><li><a href="#es-6">Los informes</a></li><li><a href="#es-7">Reverificar una carpeta con su MHL</a></li><li><a href="#es-8">Cancelación y errores</a></li><li><a href="#es-9">Buenas prácticas en rodaje</a></li><li><a href="#es-10">Preguntas frecuentes</a></li><li><a href="#es-11">Aviso y licencia</a></li></ol></nav>
 <!--ARTICLE-->
-<article data-l="es" lang="es"><header class="ph"><img src="/assets/bandua-icon.png" alt="" width="64" height="64"><div><h1>Bandua, manual de uso</h1><p>Versión 0.4.0 (beta) · Windows y macOS</p></div></header><p class="hint">Haz clic en una imagen para ampliarla.</p><h2 id="es-1">1. Presentación</h2>
+<article data-l="es" lang="es"><header class="ph"><img src="/assets/bandua-icon.png" alt="" width="64" height="64"><div><h1>Bandua, manual de uso</h1><p>Versión 0.4.1 (beta) · Windows y macOS</p></div></header><p class="hint">Haz clic en una imagen para ampliarla.</p><h2 id="es-1">1. Presentación</h2>
 <p>Bandua vuelca tus tarjetas de cámara a uno o varios discos a la vez. Verifica cada copia frente al origen mediante un hash. Después genera un informe PDF, un log, un archivo MHL y un archivo JSON, para entregar al montador, a producción o al laboratorio.</p>
 <p>La regla es sencilla: <strong>nunca se formatea una tarjeta fiándose de una barra de progreso.</strong> Bandua solo declara una tarjeta «verificada» cuando cada archivo se ha releído desde cada disco de destino y se ha comparado con el original.</p>
 <p>Bandua es gratuito, de código abierto (licencia MIT) y no pide ni cuenta ni licencia.</p>
@@ -173,8 +173,9 @@
 <h3>Volver a lanzar una tarjeta ya volcada</h3>
 <p>Si vuelves a lanzar una tarjeta que Bandua ya ha volcado, por ejemplo tras una cancelación o para añadir un disco más, no la copia de nuevo en otra carpeta: <strong>completa la carpeta de origen</strong>.</p>
 <ul>
-<li>En cada destino, Bandua encuentra la carpeta con fecha de esta tarjeta gracias a su MHL (mismos archivos, mismos tamaños, mismas fechas).</li>
-<li>Solo se copian y verifican los archivos que faltan. Los que ya están no se copian ni se releen: para controlarlos, usa <strong>Reverificar un MHL</strong> (sección 7). En la lista de clips aparecen como <em>ya copiado</em>.</li>
+<li>En cada destino, Bandua encuentra la carpeta con fecha de esta tarjeta gracias a su MHL (mismos archivos, mismos tamaños, mismas fechas). Todos los archivos citados por el MHL deben estar en la tarjeta: un simple archivo común a dos tarjetas, una LUT por ejemplo, no basta para confundirlas. Ante la menor duda, la tarjeta va a una carpeta nueva.</li>
+<li>Los archivos que ya están se <strong>releen primero desde el disco</strong> y se comparan con su MHL. En la lista de clips aparecen como <em>ya copiado, releído</em>. Una copia dañada se aparta (<code>.HASH_ERREUR</code>) y se copia de nuevo desde la tarjeta. El log, el PDF y la ventana final lo señalan: comprueba entonces el disco, su cable y su caja.</li>
+<li>Después solo se copian y verifican los archivos que faltan.</li>
 <li>Un disco que aún no tiene la tarjeta la recibe entera, en una carpeta con el mismo nombre que la original.</li>
 <li>El MHL, el informe PDF y el JSON se reescriben para cubrir toda la tarjeta. El log conserva el historial: el log anterior se guarda a continuación del nuevo.</li>
 </ul>
@@ -279,13 +280,23 @@
 <td>Liberar espacio o elegir otro disco. Bandua no arranca hasta que se resuelva.</td>
 </tr>
 <tr>
+<td>«Un informe no se pudo escribir»</td>
+<td>Los archivos están copiados y verificados, pero falta un informe o el MHL (disco lleno, protegido o desconectado).</td>
+<td>No formatear. Liberar espacio o reconectar el disco, y luego <strong>Reintentar esta tarjeta</strong>.</td>
+</tr>
+<tr>
+<td>«Un volcado anterior parece haberse interrumpido» (log)</td>
+<td>Una carpeta contiene archivos <code>.bandua-part</code> y ningún MHL, por ejemplo tras un corte de corriente. Bandua no la toca y copia toda la tarjeta en una carpeta nueva.</td>
+<td>Comprobar la carpeta antigua y borrarla tú mismo.</td>
+</tr>
+<tr>
 <td>«Lectura imposible» en el origen</td>
 <td>La tarjeta o el lector no responden.</td>
 <td>Volver a insertar la tarjeta, cambiar de lector.</td>
 </tr>
 </tbody>
 </table></div>
-<p>El botón <strong>Reintentar esta tarjeta</strong> vuelve a lanzar la misma tarjeta con los mismos ajustes. Se crea una carpeta nueva (con el sufijo <code>_2</code> si hace falta), y las copias defectuosas siguen siendo fáciles de identificar por su extensión <code>.HASH_ERREUR</code>.</p>
+<p>El botón <strong>Reintentar esta tarjeta</strong> vuelve a lanzar la misma tarjeta con los mismos ajustes. Si ya se habían verificado archivos, se completa la misma carpeta; si no, se crea una carpeta nueva. Las copias defectuosas siguen siendo fáciles de identificar por su extensión <code>.HASH_ERREUR</code>.</p>
 <h2 id="es-9">9. Buenas prácticas en rodaje</h2>
 <ul>
 <li><strong>Siempre dos copias como mínimo</strong>, en dos discos físicamente distintos.</li>
@@ -304,7 +315,7 @@ Sí. Todas las tarjetas se copian completas. Solo la agrupación en clips del in
 <p><strong>Mi montador usa Silverstack, ShotPut o Hedge. ¿Puede leer mis MHL?</strong>
 Sí, el MHL 1.1 con xxHash64 es el estándar que leen esos programas. También puede usar Bandua MHL Companion, gratuito.</p>
 <p><strong>¿Bandua funciona en Linux?</strong>
-Por ahora no. El código sigue siendo compatible, pero no hay versión para Linux mientras no se pueda probar.</p>
+Por ahora no. El código sigue siendo compatible, pero de momento no se ofrece ninguna versión para Linux.</p>
 <p><strong>¿Bandua envía datos por Internet?</strong>
 No. La copia, la verificación y los informes se hacen enteramente en tu ordenador. La única conexión es la búsqueda de nuevas versiones al iniciar, una petición a GitHub que no envía nada más; puedes desactivarla en los Ajustes.</p>
 <h2 id="es-11">11. Aviso y licencia</h2>
