@@ -1,6 +1,6 @@
 <nav class="toc" data-l="fr" aria-label="Sommaire"><p>Sommaire</p><ol><li><a href="#fr-1">Présentation</a></li><li><a href="#fr-2">Installation</a></li><li><a href="#fr-3">L&#x27;interface en un coup d&#x27;œil</a></li><li><a href="#fr-4">Décharger une carte, pas à pas</a></li><li><a href="#fr-5">Ce que Bandua fait pendant la copie</a></li><li><a href="#fr-6">Les rapports</a></li><li><a href="#fr-7">Re-vérifier un dossier avec son MHL</a></li><li><a href="#fr-8">Annulation et erreurs</a></li><li><a href="#fr-9">Bonnes pratiques de plateau</a></li><li><a href="#fr-10">Questions fréquentes</a></li><li><a href="#fr-11">Avertissement et licence</a></li></ol></nav>
 <!--ARTICLE-->
-<article data-l="fr" lang="fr"><header class="ph"><img src="/assets/bandua-icon.png" alt="" width="64" height="64"><div><h1>Bandua, mode d'emploi</h1><p>Version 0.4.0 (bêta) · Windows et macOS</p></div></header><p class="hint">Cliquez sur une image pour l'agrandir.</p><h2 id="fr-1">1. Présentation</h2>
+<article data-l="fr" lang="fr"><header class="ph"><img src="/assets/bandua-icon.png" alt="" width="64" height="64"><div><h1>Bandua, mode d'emploi</h1><p>Version 0.4.1 (bêta) · Windows et macOS</p></div></header><p class="hint">Cliquez sur une image pour l'agrandir.</p><h2 id="fr-1">1. Présentation</h2>
 <p>Bandua décharge vos cartes caméra vers un ou plusieurs disques en même temps. Il vérifie chaque copie par rapport à la source grâce à un hash. Il produit ensuite un rapport PDF, un log, un fichier MHL et un fichier JSON, à transmettre au monteur, à la production ou au labo.</p>
 <p>Le principe est simple : <strong>on ne formate jamais une carte sur la foi d'une barre de progression.</strong> Bandua ne déclare une carte « vérifiée » qu'une fois chaque fichier relu depuis chaque disque de destination et comparé à l'original.</p>
 <p>Bandua est gratuit, open source (licence MIT) et ne demande ni compte ni licence.</p>
@@ -173,8 +173,9 @@
 <h3>Relancer une carte déjà déchargée</h3>
 <p>Si vous relancez une carte que Bandua a déjà déchargée, par exemple après une annulation ou pour ajouter un disque de plus, il ne la recopie pas dans un nouveau dossier : il <strong>complète le dossier d'origine</strong>.</p>
 <ul>
-<li>Sur chaque destination, Bandua retrouve le dossier daté de cette carte grâce à son MHL (mêmes fichiers, mêmes tailles, mêmes dates).</li>
-<li>Seuls les fichiers qui manquent sont copiés et vérifiés. Ceux qui sont déjà là ne sont ni recopiés ni relus : pour les contrôler, utilisez <strong>Re-vérifier un MHL</strong> (section 7). Dans la liste des clips, ils apparaissent comme <em>déjà copié</em>.</li>
+<li>Sur chaque destination, Bandua retrouve le dossier daté de cette carte grâce à son MHL (mêmes fichiers, mêmes tailles, mêmes dates). Tous les fichiers cités par le MHL doivent être sur la carte : un simple fichier commun à deux cartes, une LUT par exemple, ne suffit pas à les confondre. Au moindre doute, la carte part dans un nouveau dossier.</li>
+<li>Les fichiers déjà là sont d'abord <strong>relus sur le disque</strong> et comparés à leur MHL. Dans la liste des clips, ils apparaissent comme <em>déjà copié, relu</em>. Une copie abîmée est mise de côté (<code>.HASH_ERREUR</code>) puis recopiée depuis la carte. Le log, le PDF et la fenêtre de fin le signalent : contrôlez alors le disque, son câble et son boîtier.</li>
+<li>Seuls les fichiers qui manquent sont ensuite copiés et vérifiés.</li>
 <li>Un disque qui n'a pas encore la carte la reçoit en entier, dans un dossier qui porte le même nom que l'original.</li>
 <li>Le MHL, le rapport PDF et le JSON sont réécrits pour couvrir toute la carte. Le log, lui, garde l'historique : le log précédent est conservé à la suite du nouveau.</li>
 </ul>
@@ -279,13 +280,23 @@
 <td>Libérer de la place ou choisir un autre disque. Bandua refuse de démarrer tant que le problème n'est pas réglé.</td>
 </tr>
 <tr>
+<td>« Un rapport n'a pas pu être écrit »</td>
+<td>Les fichiers sont copiés et vérifiés, mais il manque un rapport ou le MHL (disque plein, protégé ou déconnecté).</td>
+<td>Ne pas formater. Libérer de la place ou rebrancher le disque, puis <strong>Relancer cette carte</strong>.</td>
+</tr>
+<tr>
+<td>« Un déchargement précédent semble avoir été interrompu » (log)</td>
+<td>Un dossier contient des fichiers <code>.bandua-part</code> et aucun MHL, après une coupure de courant par exemple. Bandua n'y touche pas et recopie toute la carte dans un nouveau dossier.</td>
+<td>Contrôler l'ancien dossier, puis le supprimer vous-même.</td>
+</tr>
+<tr>
 <td>« Lecture impossible » sur la source</td>
 <td>La carte ou le lecteur ne répond pas.</td>
 <td>Réinsérer la carte, changer de lecteur.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Le bouton <strong>Relancer cette carte</strong> reprend la même carte avec les mêmes réglages. Un nouveau dossier est créé (avec un suffixe <code>_2</code> si nécessaire), et les copies défectueuses restent identifiables par leur extension <code>.HASH_ERREUR</code>.</p>
+<p>Le bouton <strong>Relancer cette carte</strong> reprend la même carte avec les mêmes réglages. Si des fichiers avaient déjà été vérifiés, le même dossier est complété, sinon un nouveau dossier est créé. Les copies défectueuses restent identifiables par leur extension <code>.HASH_ERREUR</code>.</p>
 <h2 id="fr-9">9. Bonnes pratiques de plateau</h2>
 <ul>
 <li><strong>Toujours deux copies minimum</strong>, sur deux disques physiquement différents.</li>
@@ -304,7 +315,7 @@ Oui. Toute carte est copiée intégralement. Seul le regroupement en clips du ra
 <p><strong>Mon monteur utilise Silverstack, ShotPut ou Hedge. Peut-il lire mes MHL ?</strong>
 Oui, le MHL 1.1 avec xxHash64 est le standard que ces logiciels lisent. Il peut aussi utiliser Bandua MHL Companion, gratuit.</p>
 <p><strong>Bandua fonctionne-t-il sous Linux ?</strong>
-Pas pour l'instant. Le code reste compatible, mais la version Linux n'est pas proposée tant qu'elle ne peut pas être testée.</p>
+Pas pour l'instant. Le code reste compatible, mais aucune version Linux n'est proposée pour le moment.</p>
 <p><strong>Bandua envoie-t-il des données sur Internet ?</strong>
 Non. La copie, la vérification et les rapports se font entièrement sur votre ordinateur. La seule connexion est la vérification des nouvelles versions au lancement, une requête à GitHub qui n'envoie rien d'autre ; vous pouvez la désactiver dans les Réglages.</p>
 <h2 id="fr-11">11. Avertissement et licence</h2>

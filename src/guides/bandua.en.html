@@ -1,6 +1,6 @@
 <nav class="toc" data-l="en" aria-label="Contents"><p>Contents</p><ol><li><a href="#en-1">Overview</a></li><li><a href="#en-2">Installation</a></li><li><a href="#en-3">The interface at a glance</a></li><li><a href="#en-4">Offloading a card, step by step</a></li><li><a href="#en-5">What Bandua does during the copy</a></li><li><a href="#en-6">Reports</a></li><li><a href="#en-7">Re-verifying a folder from its MHL</a></li><li><a href="#en-8">Cancelling and errors</a></li><li><a href="#en-9">Good practice on set</a></li><li><a href="#en-10">FAQ</a></li><li><a href="#en-11">Disclaimer and license</a></li></ol></nav>
 <!--ARTICLE-->
-<article data-l="en" lang="en"><header class="ph"><img src="/assets/bandua-icon.png" alt="" width="64" height="64"><div><h1>Bandua user guide</h1><p>Version 0.4.0 (beta) · Windows and macOS</p></div></header><p class="hint">Click an image to enlarge it.</p><h2 id="en-1">1. Overview</h2>
+<article data-l="en" lang="en"><header class="ph"><img src="/assets/bandua-icon.png" alt="" width="64" height="64"><div><h1>Bandua user guide</h1><p>Version 0.4.1 (beta) · Windows and macOS</p></div></header><p class="hint">Click an image to enlarge it.</p><h2 id="en-1">1. Overview</h2>
 <p>Bandua offloads your camera cards to one or more drives at the same time. It checks every copy against the source with a hash. It then writes a PDF report, a log, an MHL file and a JSON file, to hand over to the editor, the production or the lab.</p>
 <p>The rule is simple: <strong>never format a card on the strength of a progress bar.</strong> Bandua only calls a card "verified" once every file has been read back from every destination drive and compared with the original.</p>
 <p>Bandua is free, open source (MIT License), and needs no account or license key.</p>
@@ -173,8 +173,9 @@
 <h3>Running a card that was already offloaded</h3>
 <p>If you run a card that Bandua has already offloaded, for example after cancelling or to add one more drive, it does not copy it again into a new folder: it <strong>completes the original folder</strong>.</p>
 <ul>
-<li>On each destination, Bandua finds this card's dated folder from its MHL (same files, same sizes, same dates).</li>
-<li>Only the missing files are copied and verified. Those already there are neither copied nor read again: to check them, use <strong>Re-verify an MHL</strong> (section 7). In the clip list, they show as <em>already copied</em>.</li>
+<li>On each destination, Bandua finds this card's dated folder from its MHL (same files, same sizes, same dates). Every file listed in the MHL must be on the card: a single file shared by two cards, such as a LUT, is not enough to mix them up. If in doubt, the card goes into a new folder.</li>
+<li>Files already there are first <strong>read back from the drive</strong> and compared with their MHL. In the clip list, they show as <em>already copied, re-read</em>. A damaged copy is set aside (<code>.HASH_ERREUR</code>), then copied again from the card. The log, the PDF and the end window report it: check the drive, its cable and its enclosure.</li>
+<li>Only the missing files are then copied and verified.</li>
 <li>A drive that does not have the card yet gets all of it, in a folder with the same name as the original.</li>
 <li>The MHL, the PDF report and the JSON are rewritten to cover the whole card. The log keeps its history: the previous log is kept after the new one.</li>
 </ul>
@@ -279,13 +280,23 @@
 <td>Free up space or choose another drive. Bandua will not start until this is fixed.</td>
 </tr>
 <tr>
+<td>"A report could not be written"</td>
+<td>The files are copied and verified, but a report or the MHL is missing (drive full, protected or disconnected).</td>
+<td>Do not format. Free up space or reconnect the drive, then <strong>Retry this card</strong>.</td>
+</tr>
+<tr>
+<td>"An earlier offload seems to have been interrupted" (log)</td>
+<td>A folder holds <code>.bandua-part</code> files and no MHL, after a power cut for example. Bandua leaves it untouched and copies the whole card into a new folder.</td>
+<td>Check the old folder, then delete it yourself.</td>
+</tr>
+<tr>
 <td>"Cannot read" on the source</td>
 <td>The card or the reader is not responding.</td>
 <td>Reinsert the card, change readers.</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Retry this card</strong> runs the same card again with the same settings. A new folder is created (with a <code>_2</code> suffix if needed), and faulty copies stay easy to spot thanks to their <code>.HASH_ERREUR</code> extension.</p>
+<p><strong>Retry this card</strong> runs the same card again with the same settings. If some files had already been verified, the same folder is completed; otherwise a new folder is created. Faulty copies stay easy to spot thanks to their <code>.HASH_ERREUR</code> extension.</p>
 <h2 id="en-9">9. Good practice on set</h2>
 <ul>
 <li><strong>Always at least two copies</strong>, on two physically separate drives.</li>
@@ -304,7 +315,7 @@ Yes. Every card is copied in full. Only the clip grouping in the report will be 
 <p><strong>My editor uses Silverstack, ShotPut or Hedge. Can they read my MHL files?</strong>
 Yes, MHL 1.1 with xxHash64 is the standard these tools read. They can also use the free Bandua MHL Companion.</p>
 <p><strong>Does Bandua run on Linux?</strong>
-Not for now. The code stays compatible, but there is no Linux build until it can be tested.</p>
+Not for now. The code stays compatible, but no Linux version is offered at the moment.</p>
 <p><strong>Does Bandua send data over the Internet?</strong>
 No. Copying, verification and reports happen entirely on your computer. The only connection is the check for new versions at startup, a request to GitHub that sends nothing else; you can turn it off in the Settings.</p>
 <h2 id="en-11">11. Disclaimer and license</h2>
